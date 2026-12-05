@@ -29,10 +29,9 @@ function Start-FileLog([string]$Mode) {
         Get-ChildItem -LiteralPath $LogDir -Filter 'LMTweaker-*.log' -ErrorAction SilentlyContinue |
             Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-30) } | Remove-Item -Force -ErrorAction SilentlyContinue
     } catch { }
-    $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue
+    $w = $script:WinInfo
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
     $admin = (New-Object Security.Principal.WindowsPrincipal $id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-    # ProductName in the registry still says "Windows 10" on Windows 11
-    $product = if ([int]$cv.CurrentBuildNumber -ge 22000) { $cv.ProductName -replace 'Windows 10', 'Windows 11' } else { $cv.ProductName }
-    Write-FileLog (T 'log.start' $Mode $product $cv.DisplayVersion $cv.CurrentBuildNumber $cv.UBR $id.Name $(if ($admin) { T 'log.elevated' } else { T 'log.notElevated' }))
+    Write-FileLog (T 'log.start' $Mode $w.Product $w.Version $w.Build $w.UBR $id.Name $(if ($admin) { T 'log.elevated' } else { T 'log.notElevated' }))
+    if (-not $w.Supported) { Write-FileLog (T 'log.windowsUntested' $w.Text) }
 }

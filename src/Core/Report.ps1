@@ -93,6 +93,7 @@ function Get-SystemReportText {
             'Version'            = $cv.DisplayVersion
             'Build'              = "$($cv.CurrentBuildNumber).$($cv.UBR)"
             'Build lab'          = $cv.BuildLabEx
+            'LMTweaker release'  = '{0} (known: {1}, supported: {2})' -f $script:WinInfo.Key, $script:WinInfo.Known, $script:WinInfo.Supported
             'Display language'   = (Get-UICulture).Name
             'Regional format'    = (Get-Culture).Name
             'LMTweaker language' = $script:L.Code

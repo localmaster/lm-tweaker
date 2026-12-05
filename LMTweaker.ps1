@@ -88,6 +88,7 @@ foreach ($f in Get-ChildItem -LiteralPath (Join-Path $SrcDir 'Core') -Filter '*.
 . (Join-Path $SrcDir 'Cli.ps1')
 
 $script:FileLogEnabled = -not $Snapshot
+$script:WinInfo = Get-WindowsInfo
 $script:Settings = Read-Settings
 Set-Language (Resolve-Language)
 

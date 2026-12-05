@@ -120,7 +120,30 @@
     "ui.suggestTip": "Opens a new improvement suggestion on GitHub (a GitHub account is needed).",
     "ui.supportTip": "Support the development: {0}",
     "log.bugOpened": "A bug report form opened in the browser. If a tweak has no effect, click \"Collect report\" and attach the zip to it.",
-    "log.linkFailed": "Could not open {0}: {1}"
+    "log.linkFailed": "Could not open {0}: {1}",
+    "ui.windows": "{0}",
+    "ui.windowsUntested": "{0} — this version was not tested",
+    "cli.windows": "Windows: {0}, release key {1}",
+    "log.windowsUntested": "{0}: LMTweaker was not tested on this Windows version (supported: Windows 10 2004 and later, Windows 11; client editions).",
+    "logon.title": "Automatic sign-in",
+    "logon.intro": "At startup Windows will sign in to this account without asking for the password.",
+    "logon.user": "Account",
+    "logon.userHint": "Local account: COMPUTER\\name. Microsoft account: MicrosoftAccount\\e-mail.",
+    "logon.password": "Password",
+    "logon.passwordHint": "Leave empty if the account has no password. The password is kept in the protected LSA store and is not written to the log.",
+    "logon.ok": "Turn on",
+    "logon.cancel": "Cancel",
+    "logon.checkFailed": "Could not check the account and password: {0}\n\nTurn automatic sign-in on anyway? If the password is wrong, Windows will simply show the usual sign-in screen.",
+    "log.inputCancelled": "Cancelled: {0}",
+    "log.logonSecretSaved": "    password saved to the LSA store (DefaultPassword)",
+    "log.logonSecretCleared": "    password removed from the LSA store (DefaultPassword)",
+    "err.inputRequired": "this tweak needs data from the user (account and password)",
+    "err.inputUnknown": "unknown kind of input: {0}",
+    "err.logonUser": "the account is not specified",
+    "err.logonCheck": "the account or password is wrong: {0}",
+    "err.lsa": "could not save the password to the LSA store: {0}",
+    "cli.logonUser": "Account for automatic sign-in [{0}]",
+    "cli.logonPassword": "Password (empty if the account has none)"
   },
   "Categories": {
     "notifications": "Notifications & ads",
@@ -131,7 +154,8 @@
     "system": "System",
     "performance": "Performance",
     "apps": "Apps",
-    "microsoft": "Microsoft services"
+    "microsoft": "Microsoft services",
+    "improvements": "Enhancements"
   },
   "Tweaks": {
     "scoobe": {
@@ -357,6 +381,10 @@
     "typing-insights": {
       "Name": "Turn off typing insights",
       "Description": "Windows does not analyze how you type (autocorrect and suggestion statistics)."
+    },
+    "auto-logon": {
+      "Name": "Sign in to Windows automatically",
+      "Description": "Windows starts straight to the desktop: no password to type and nothing to click. LMTweaker asks for the account password once, checks it and keeps it in the protected LSA store, as netplwiz does (not as plain text in the registry). Anyone who turns the computer on gets this account, so do not use it on a laptop you carry around. Undoing turns automatic sign-in off and deletes the stored password. Requires administrator rights."
     }
   },
   "Apps": {

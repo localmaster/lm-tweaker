@@ -12,7 +12,7 @@ function Initialize-MainWindow {
     $script:ui = @{}
     foreach ($n in 'AdminText', 'ThemeLabel', 'ThemeSystem', 'ThemeLight', 'ThemeDark', 'LangLabel', 'LangBox', 'SearchLabel',
                    'SearchBox', 'Tabs', 'PendingText', 'ApplyBtn', 'ResetBtn', 'ExplorerBtn', 'BackupBtn', 'ReportBtn',
-                   'ShortcutBtn', 'ElevateBtn', 'BugBtn', 'IdeaBtn', 'SupportBtn', 'LogBox') {
+                   'ShortcutBtn', 'ElevateBtn', 'BugBtn', 'IdeaBtn', 'SupportBtn', 'WinText', 'LogBox') {
         $script:ui[$n] = $script:window.FindName($n)
     }
     $script:Rows = New-Object System.Collections.ArrayList
@@ -47,6 +47,7 @@ function Set-UiTexts {
     $ui.ElevateBtn.Content = T 'ui.elevate'
     $ui.ElevateBtn.Visibility = if ($isAdmin) { 'Collapsed' } else { 'Visible' }
     $ui.AdminText.Text = if ($isAdmin) { T 'ui.adminYes' } else { T 'ui.adminNo' }
+    $ui.WinText.Text = if ($script:WinInfo.Supported) { T 'ui.windows' $script:WinInfo.Text } else { T 'ui.windowsUntested' $script:WinInfo.Text }
     $ui.ApplyBtn.Content = T 'ui.apply'
     $ui.ResetBtn.Content = T 'ui.reset'
     $ui.ExplorerBtn.Content = T 'ui.restartExplorer'
@@ -184,5 +185,6 @@ function Show-MainWindow {
     # Snapshots go into the documentation: no local paths in them
     if ($Snapshot) { Write-Log (T 'log.loadedShort' $tweaks.Count $apps.Count) }
     else { Write-Log (T 'log.loaded' $tweaks.Count $apps.Count $BackupFile $LogDir) }
+    if (-not $script:WinInfo.Supported) { Write-Log (T 'log.windowsUntested' $script:WinInfo.Text) }
     [void]$window.ShowDialog()
 }

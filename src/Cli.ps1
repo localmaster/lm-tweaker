@@ -29,6 +29,24 @@ function Invoke-Logged([string]$Title, [scriptblock]$Action) {
     try { & $Action } catch { Write-FileLog (T 'log.error' $_.Exception.Message); throw }
 }
 
+function Read-TweakInput($Tweak) {
+    <#
+    .SYNOPSIS
+    Asks in the console for what a tweak with Input needs (for now: account and password for automatic sign-in).
+    .OUTPUTS
+    The data for Invoke-TweakApply. A wrong password stops the run before any change.
+    #>
+    if ($Tweak.Input -ne 'logon') { throw (T 'err.inputUnknown' $Tweak.Input) }
+    $default = Get-AutoLogonDefaultName
+    $name = Read-Host (T 'cli.logonUser' $default)
+    if (-not $name) { $name = $default }
+    $logon = Split-LogonName $name
+    $logon | Add-Member -NotePropertyName Password -NotePropertyValue (Read-Host (T 'cli.logonPassword') -AsSecureString)
+    $problem = Test-AutoLogonCredential $logon
+    if ($problem) { throw (T 'err.logonCheck' $problem) }
+    $logon
+}
+
 function Invoke-Cli {
     <#
     .SYNOPSIS
@@ -78,7 +96,8 @@ function Invoke-Cli {
     }
     foreach ($id in $Apply) {
         if (-not $id) { continue }
-        Invoke-Logged (T 'log.applying' $id (Get-TweakName $byId[$id])) { Invoke-TweakApply $byId[$id] }
+        $params = if ($byId[$id].Input) { Read-TweakInput $byId[$id] } else { $null }
+        Invoke-Logged (T 'log.applying' $id (Get-TweakName $byId[$id])) { Invoke-TweakApply $byId[$id] $params }
         Out-Log (T 'cli.applied' $id)
         $warn = Invoke-LiveRefresh $byId[$id]; if ($warn) { Out-Log (T 'log.liveWarning' $warn) }
     }
@@ -89,5 +108,9 @@ function Invoke-Cli {
         $warn = Invoke-LiveRefresh $byId[$id]; if ($warn) { Out-Log (T 'log.liveWarning' $warn) }
     }
     if ($Apply -or $Revert) { Send-SettingChange }
-    if ($List) { Get-TweakListText }
+    if ($List) {
+        T 'cli.windows' $script:WinInfo.Text $script:WinInfo.Key
+        if (-not $script:WinInfo.Supported) { T 'log.windowsUntested' $script:WinInfo.Text }
+        Get-TweakListText
+    }
 }

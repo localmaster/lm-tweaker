@@ -1,6 +1,8 @@
 ﻿# Tweak engine: check, apply and undo a tweak.
 # A tweak is either a set of registry values (Entries: Path, Name, Type, On, Off, OffRemoveKey)
 # or a set of PowerShell commands (Commands: Test, Save, Apply, Restore, Revert).
+# A command tweak with "Input" (for now only "logon") needs data from the user before Apply; the window or the
+# command line asks for it and passes it to Apply as $Params. Such data is never logged.
 
 function Test-NeedsAdmin($Tweak) {
     <#
@@ -19,7 +21,7 @@ function Test-IsAdmin {
     (New-Object Security.Principal.WindowsPrincipal $id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 }
 
-function Invoke-TweakScript([string]$Code, $State, [switch]$Log) {
+function Invoke-TweakScript([string]$Code, $State, $Params, [switch]$Log) {
     <#
     .SYNOPSIS
     Runs a command of a tweak from its tab file.
@@ -27,6 +29,8 @@ function Invoke-TweakScript([string]$Code, $State, [switch]$Log) {
     PowerShell code; it sees $State.
     .PARAMETER State
     The state saved by the tweak's Save command (for Restore).
+    .PARAMETER Params
+    What the user entered for a tweak with Input (for Apply). Not logged.
     .PARAMETER Log
     Write the command and a failure exit code to the log.
     .DESCRIPTION
@@ -58,7 +62,7 @@ function Test-TweakApplied($Tweak) {
     $true
 }
 
-function Invoke-TweakApply($Tweak) {
+function Invoke-TweakApply($Tweak, $Params) {
     <#
     .SYNOPSIS
     Applies a tweak, saving the previous state to backup.json first, and verifies the result.
@@ -66,6 +70,8 @@ function Invoke-TweakApply($Tweak) {
     Registry tweaks: every value not yet in the backup is saved, then written and read back.
     Values Windows silently refuses to store (UCPD) raise an error naming them.
     Command tweaks: Save (once), Apply, then Test must report the tweak as applied.
+    .PARAMETER Params
+    What the user entered for a tweak with Input; required for such a tweak.
     #>
     $backup = Read-Backup
     if ($Tweak.Commands) {
@@ -75,7 +81,8 @@ function Invoke-TweakApply($Tweak) {
             $backup[$Tweak.Id] = @([pscustomobject]@{ State = [string]$state })
             Save-Backup $backup
         }
-        [void](Invoke-TweakScript $Tweak.Commands.Apply -Log)
+        if ($Tweak.Input -and $null -eq $Params) { throw (T 'err.inputRequired') }
+        [void](Invoke-TweakScript $Tweak.Commands.Apply -Params $Params -Log)
         if (-not (Test-TweakApplied $Tweak)) { throw (T 'err.applyCheck') }
         return
     }

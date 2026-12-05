@@ -384,6 +384,7 @@
           <TextBlock x:Name="AdminText" VerticalAlignment="Center" Margin="0,0,10,2" Foreground="{DynamicResource SubFgBrush}"/>
           <Button x:Name="ElevateBtn" Padding="8,2" FontSize="12"/>
         </WrapPanel>
+        <TextBlock x:Name="WinText" Margin="0,4,0,0" FontSize="12" Foreground="{DynamicResource SubFgBrush}"/>
       </StackPanel>
     </DockPanel>
 

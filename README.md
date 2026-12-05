@@ -6,7 +6,7 @@ Windows 11 tweaks with a graphical interface: a single PowerShell script (WPF), 
 
 ![AI tab](docs/en-ai.png)
 
-- 56 tweaks on 7 tabs: notifications and ads, privacy, built-in AI, File Explorer, taskbar, system (including updates), performance.
+- 57 tweaks on 8 tabs: notifications and ads, privacy, built-in AI, File Explorer, taskbar, system (including updates), performance, enhancements.
 - Removal and restoration of built-in apps (Widgets, News, Copilot, Teams, Xbox and more).
 - Every change is backed up and can be undone; every change is verified after it is applied.
 - Light and dark theme, English and Russian interface.
@@ -38,9 +38,17 @@ A checked box means "the tweak is applied". Check or uncheck items and click **A
 
 The **AI** tab covers built-in Windows AI features: the Copilot button and policy, Recall (snapshots and the component itself), Click to Do, the AI agent in Settings, AI in Paint and Notepad, Copilot and the sidebar in Edge, typing insights. Policy values follow Microsoft documentation (Policy CSP WindowsAI, Notepad management); some policies first appear in preview builds and simply have no effect on older builds. The Copilot app itself is removed on the **Apps** tab.
 
+The **Enhancements** tab holds conveniences that the usual Windows settings do not offer. **Sign in to Windows automatically**: the computer starts straight to the desktop, with no password and no clicks. When you turn it on, the program asks for the account (the current one is filled in: `COMPUTER\name` or `MicrosoftAccount\e-mail`) and the password, checks them and keeps the password in the protected LSA store, as the built-in `netplwiz` does, not as plain text in the registry. The password never goes to the log or `backup.json`. Unchecking the box turns automatic sign-in off and deletes the stored password. On the command line `-Apply auto-logon` asks for the account and password in the console; a wrong password stops the run before any change.
+
+![Enhancements](docs/en-improvements.png)
+
 **Language** is chosen from the list at the top right, **theme** next to it. The list contains every file in `lang\`. On the first start the language follows the Windows display language; English is used if there is no translation for it. After that the language you pick in the list is remembered. The theme "System" follows the Windows theme and switches a couple of seconds after it changes. Both choices are saved in `%LOCALAPPDATA%\LMTweaker\settings.json`.
 
 The program used to be called WinTweaker. On the first start LMTweaker copies backups, settings and logs from `%LOCALAPPDATA%\WinTweaker`, so undo keeps working; the old folder is left in place and can be deleted afterwards.
+
+## Windows version
+
+At start LMTweaker detects the installed Windows and shows it under the title, for example `Windows 11 Pro 26H2 (26300.9974)`. The same line goes to the log, to `-List` and to the troubleshooting report, together with the release key (`win10-22h2`, `win11-24h2`, `win11-26h2`, ...). Supported: Windows 10 2004 and later and Windows 11, client editions; on other versions the window and the log say that the version was not tested.
 
 ## Verification
 
@@ -163,6 +171,8 @@ A tweak that cannot be expressed as registry values (power plan, hibernation) us
   "Revert":  "powercfg /setactive 381b4222-..."
 }
 ```
+
+`"Input": "logon"` — before `Apply`, ask the user for an account and password (a window or the console); the input goes to `Apply` as `$Params` and is never logged. This is the only kind of input so far.
 
 `Test` — whether the tweak is applied; `Save`/`Restore` (optional) — save the state before applying and bring it back (`$State`); `Revert` — undo when there is no saved state. A non-zero exit code of an external program is treated as an error.
 

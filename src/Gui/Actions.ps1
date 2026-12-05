@@ -5,7 +5,7 @@ function Invoke-ApplyChanges {
     .SYNOPSIS
     Applies every changed row (tweaks and apps), verifies the result and reports it.
     .DESCRIPTION
-    1. Asks for confirmation if apps will be removed.
+    1. Asks for confirmation if apps will be removed, and for the data of tweaks with Input (cancel = the item is skipped).
     2. Applies / undoes tweaks, removes / restores apps; an error marks the row as failed.
     3. Broadcasts WM_SETTINGCHANGE, then re-reads the actual state of every changed row (reconciliation).
     4. Rebuilds the list, writes the summary, shows the failures and offers an Explorer restart if needed.
@@ -18,6 +18,18 @@ function Invoke-ApplyChanges {
         $answer = [Windows.MessageBox]::Show($window, (T 'msg.confirmRemove' $list), 'LMTweaker', 'YesNo', 'Warning')
         if ($answer -ne 'Yes') { Write-Log (T 'log.removeCancelled'); return }
     }
+    $inputs = @{}
+    foreach ($r in @($changed | Where-Object { $_.Kind -ne 'app' -and $_.CheckBox.IsChecked -and $_.Item.Input })) {
+        $data = Request-TweakInput $r.Item
+        if ($null -eq $data) {
+            Write-Log (T 'log.inputCancelled' (Get-TweakName $r.Item))
+            $r.CheckBox.IsChecked = $r.Applied
+            $changed = @($changed | Where-Object { $_ -ne $r })
+            continue
+        }
+        $inputs[$r.Key] = $data
+    }
+    if (-not $changed.Count) { return }
     $needExplorer = $false
     $script:Issues = @{}
     $waiting = @{}
@@ -43,7 +55,7 @@ function Invoke-ApplyChanges {
             $name = Get-TweakName $r.Item
             if ($r.CheckBox.IsChecked) {
                 Write-FileLog (T 'log.applying' $r.Item.Id $name)
-                Invoke-TweakApply $r.Item
+                Invoke-TweakApply $r.Item $inputs[$r.Key]
                 Write-Log (T 'log.applied' $name)
             } else {
                 Write-FileLog (T 'log.reverting' $r.Item.Id $name)

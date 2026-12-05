@@ -1,0 +1,18 @@
+{
+  "Id": "improvements",
+  "Type": "tweaks",
+  "Items": [
+    {
+      "Id": "auto-logon",
+      "Admin": true,
+      "Input": "logon",
+      "Commands": {
+        "Test": "Test-AutoLogonEnabled",
+        "Save": "Get-AutoLogonState",
+        "Apply": "Enable-AutoLogon $Params",
+        "Restore": "Disable-AutoLogon $State",
+        "Revert": "Disable-AutoLogon"
+      }
+    }
+  ]
+}
