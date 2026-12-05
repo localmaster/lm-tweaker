@@ -148,6 +148,9 @@ function Register-Snapshot([string]$Path, [int]$TabIndex) {
     #>
     $script:SnapshotPath = $Path; $script:SnapshotTab = $TabIndex
     $window.Add_ContentRendered({
+        # Ignore the mouse: a cursor that happens to be over a button would leave its hover highlight in the picture
+        $window.Content.IsHitTestVisible = $false
+        [Windows.Input.Mouse]::Synchronize()
         $window.Dispatcher.Invoke([Action]{}, [Windows.Threading.DispatcherPriority]::ApplicationIdle)
         foreach ($tab in $ui.Tabs.Items) {
             $ui.Tabs.SelectedItem = $tab; $window.UpdateLayout()
