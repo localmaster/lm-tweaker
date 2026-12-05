@@ -1,0 +1,36 @@
+name: Bug report
+description: A tweak does not work, an app is not removed or restored, the window misbehaves
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! You can write in English or Russian.
+        If a tweak has no effect, click **Collect report** in LMTweaker and attach the zip from the desktop below.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Which tweak or app, what you did and what you saw. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: restarts
+    attributes:
+      label: What you restarted after applying
+      description: Explorer, sign-out, reboot — or nothing.
+  - type: textarea
+    id: environment
+    attributes:
+      label: System
+      description: Filled in by LMTweaker when you open this form from the program.
+      render: text
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Report and screenshots
+      description: Drag the LMTweaker-report-*.zip and screenshots here. The report contains the user and computer names; read it first if that matters to you.

@@ -61,6 +61,15 @@ $TabsDir    = Join-Path $ScriptDir 'tabs'
 $LangDir    = Join-Path $ScriptDir 'lang'
 $IconFile   = Join-Path $GuiDir 'LMTweaker.ico'
 
+# ---- links (the feedback and support buttons in the window) ----
+$ProjectUrl = 'https://github.com/localmaster/lm-tweaker'
+# Ways to support the author. Empty entries are hidden: none set — the button only shows "Coming soon",
+# one — the button opens it, several — the button opens a menu.
+$SupportLinks = [ordered]@{
+    'Boosty'          = 'https://boosty.to/localmaster/donate'
+    'GitHub Sponsors' = ''   # https://github.com/sponsors/localmaster once the Sponsors profile is approved
+}
+
 if (-not $BackupFile) {
     $dataDir = Join-Path $env:LOCALAPPDATA 'LMTweaker'
     # The program used to be called WinTweaker: carry its backups, settings and logs over once (copy, the old folder stays)

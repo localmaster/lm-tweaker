@@ -1,0 +1,29 @@
+name: Suggest an improvement
+description: A new tweak, an app to manage, or an idea for the program
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the idea! You can write in English or Russian.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about
+      options:
+        - A new tweak
+        - A built-in app to remove or restore
+        - The window or the command line
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should LMTweaker do? For a tweak, the registry key or policy is welcome if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is useful

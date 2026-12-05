@@ -115,7 +115,12 @@
     "ui.reportBug": "🐞 Report a bug",
     "ui.suggest": "💡 Suggest an improvement",
     "ui.support": "♥ Support the author",
-    "ui.comingSoon": "Coming soon"
+    "ui.comingSoon": "Coming soon",
+    "ui.reportBugTip": "Opens a new bug report on GitHub (a GitHub account is needed). Windows details are filled in for you.",
+    "ui.suggestTip": "Opens a new improvement suggestion on GitHub (a GitHub account is needed).",
+    "ui.supportTip": "Support the development: {0}",
+    "log.bugOpened": "A bug report form opened in the browser. If a tweak has no effect, click \"Collect report\" and attach the zip to it.",
+    "log.linkFailed": "Could not open {0}: {1}"
   },
   "Categories": {
     "notifications": "Notifications & ads",

@@ -174,6 +174,16 @@ Copy `lang/en.json` to `lang/<code>.json`, where `<code>` is a two-letter langua
 
 All `.ps1` files are stored as UTF-8 **with BOM**: without it Windows PowerShell 5.1 reads non-ASCII characters as ANSI. Language and tab files are plain UTF-8.
 
+## Feedback
+
+The buttons at the top right of the window:
+
+- **Report a bug** opens a new issue on GitHub with the Windows version, build and language already filled in. If a tweak has no effect, attach the zip from **Collect report**.
+- **Suggest an improvement** opens a form for a new tweak, an app or an idea.
+- **Support the author** opens the author's page on Boosty or GitHub Sponsors (a menu asks which).
+
+A GitHub account is needed for issues. You can write in English or Russian.
+
 ## License
 
 [GNU General Public License v3.0](LICENSE).

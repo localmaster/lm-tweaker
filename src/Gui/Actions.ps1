@@ -114,6 +114,88 @@ function Invoke-WindowReport {
     }
 }
 
+function Get-SystemSummary {
+    <#
+    .SYNOPSIS
+    Returns a few lines about Windows and LMTweaker for a bug report: edition, version, build, language, rights.
+    #>
+    $nt = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue
+    $caption = try { (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption } catch { $nt.ProductName }
+    @(
+        "Windows: $caption $($nt.DisplayVersion), build $($nt.CurrentBuild).$($nt.UBR)"
+        "Display language: $((Get-UICulture).Name), LMTweaker language: $($script:L.Code)"
+        "Administrator: $(if ($isAdmin) { 'yes' } else { 'no' })"
+        "PowerShell: $($PSVersionTable.PSVersion)"
+    ) -join "`n"
+}
+
+function Open-Link([string]$Url) {
+    <#
+    .SYNOPSIS
+    Opens a web address in the default browser; a failure is logged.
+    #>
+    try { Start-Process $Url } catch { Write-Log (T 'log.linkFailed' $Url $_.Exception.Message) }
+}
+
+function Open-BugReport {
+    <#
+    .SYNOPSIS
+    Opens a new bug report on GitHub with the System field already filled in, and reminds about the report zip.
+    #>
+    $q = [Uri]::EscapeDataString((Get-SystemSummary))
+    Open-Link "$ProjectUrl/issues/new?template=bug_report.yml&environment=$q"
+    Write-Log (T 'log.bugOpened')
+}
+
+function Open-IdeaForm {
+    <#
+    .SYNOPSIS
+    Opens a new improvement suggestion on GitHub.
+    #>
+    Open-Link "$ProjectUrl/issues/new?template=feature_request.yml"
+}
+
+function Get-SupportLinks {
+    <#
+    .SYNOPSIS
+    Returns the ways to support the author that have an address ($SupportLinks without the empty entries).
+    #>
+    @($SupportLinks.GetEnumerator() | Where-Object { $_.Value })
+}
+
+function Initialize-SupportMenu {
+    <#
+    .SYNOPSIS
+    With several ways to support the author, gives the support button a menu with one item per way.
+    .DESCRIPTION
+    The menu is attached as the button's ContextMenu, so it takes the window theme (styles in MainWindow.xaml).
+    #>
+    $links = Get-SupportLinks
+    if ($links.Count -lt 2) { return }
+    $menu = New-Object Windows.Controls.ContextMenu
+    $menu.Placement = 'Bottom'
+    foreach ($link in $links) {
+        $item = New-Object Windows.Controls.MenuItem
+        $item.Header = $link.Key; $item.Tag = $link.Value
+        $item.Add_Click({ param($sender) Open-Link $sender.Tag })
+        [void]$menu.Items.Add($item)
+    }
+    $ui.SupportBtn.ContextMenu = $menu
+}
+
+function Open-SupportPage {
+    <#
+    .SYNOPSIS
+    Support button: opens the only support page, or the menu when there are several, or does nothing when there are none.
+    #>
+    $links = Get-SupportLinks
+    if ($links.Count -eq 1) { Open-Link $links[0].Value }
+    elseif ($ui.SupportBtn.ContextMenu) {
+        $ui.SupportBtn.ContextMenu.PlacementTarget = $ui.SupportBtn
+        $ui.SupportBtn.ContextMenu.IsOpen = $true
+    }
+}
+
 function New-AppShortcut([string]$LinkPath) {
     <#
     .SYNOPSIS

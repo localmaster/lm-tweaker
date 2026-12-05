@@ -59,7 +59,10 @@ function Set-UiTexts {
     $ui.BugBtn.Content = T 'ui.reportBug'
     $ui.IdeaBtn.Content = T 'ui.suggest'
     $ui.SupportBtn.Content = T 'ui.support'
-    foreach ($b in $ui.BugBtn, $ui.IdeaBtn, $ui.SupportBtn) { $b.ToolTip = T 'ui.comingSoon' }
+    $ui.BugBtn.ToolTip = T 'ui.reportBugTip'
+    $ui.IdeaBtn.ToolTip = T 'ui.suggestTip'
+    $support = Get-SupportLinks
+    $ui.SupportBtn.ToolTip = if ($support.Count) { T 'ui.supportTip' (($support | ForEach-Object Key) -join ', ') } else { T 'ui.comingSoon' }
 }
 
 function Resize-ToFitTabs {
@@ -130,7 +133,10 @@ function Register-WindowEvents {
     $ui.ReportBtn.Add_Click({ Invoke-WindowReport })
     $ui.ShortcutBtn.Add_Click({ New-AppShortcuts })
     $ui.ElevateBtn.Add_Click({ Invoke-Elevate })
-    # BugBtn, IdeaBtn, SupportBtn: no action yet — they get their links (issues, ideas, donations) after publication
+    $ui.BugBtn.Add_Click({ Open-BugReport })
+    $ui.IdeaBtn.Add_Click({ Open-IdeaForm })
+    Initialize-SupportMenu
+    $ui.SupportBtn.Add_Click({ Open-SupportPage })
     $window.Add_Loaded({ Resize-ToFitTabs })
 }
 
