@@ -66,8 +66,7 @@ $ProjectUrl = 'https://github.com/localmaster/lm-tweaker'
 # Ways to support the author. Empty entries are hidden: none set — the button only shows "Coming soon",
 # one — the button opens it, several — the button opens a menu.
 $SupportLinks = [ordered]@{
-    'Boosty'          = 'https://boosty.to/localmaster/donate'
-    'GitHub Sponsors' = ''   # https://github.com/sponsors/localmaster once the Sponsors profile is approved
+    'Boosty' = 'https://boosty.to/localmaster/donate'
 }
 
 if (-not $BackupFile) {

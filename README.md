@@ -180,7 +180,7 @@ The buttons at the top right of the window:
 
 - **Report a bug** opens a new issue on GitHub with the Windows version, build and language already filled in. If a tweak has no effect, attach the zip from **Collect report**.
 - **Suggest an improvement** opens a form for a new tweak, an app or an idea.
-- **Support the author** opens the author's page on Boosty or GitHub Sponsors (a menu asks which).
+- **Support the author** opens the author's page on Boosty.
 
 A GitHub account is needed for issues. You can write in English or Russian.
 
