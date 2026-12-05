@@ -1,0 +1,15 @@
+{
+  "Id": "microsoft",
+  "Type": "apps",
+  "Items": [
+    {"Name": "Microsoft.OutlookForWindows", "StoreId": "9NRX63209R7B"},
+    {"Name": "MSTeams", "StoreId": null, "RestoreUrl": "https://www.microsoft.com/microsoft-teams/download-app"},
+    {"Name": "Microsoft.Todos", "StoreId": "9NBLGGH5R558"},
+    {"Name": "Microsoft.YourPhone", "StoreId": "9NMPJ99VJBWV"},
+    {"Name": "Microsoft.PowerAutomateDesktop", "StoreId": "9NFTCH6J7FHV"},
+    {"Name": "Microsoft.WindowsMaps", "StoreId": "9WZDNCRDTBVB"},
+    {"Name": "Microsoft.GamingApp", "StoreId": "9MV0B5HZVK9Z"},
+    {"Name": "Microsoft.XboxGamingOverlay", "StoreId": "9NZKPSTSNW4P"},
+    {"Name": "Microsoft.MicrosoftStickyNotes", "StoreId": "9NBLGGH4QGHW"}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "Id": "privacy",
+  "Type": "tweaks",
+  "Items": [
+    {
+      "Id": "advertising-id",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "Name": "Enabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "tailored-experiences",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "Name": "TailoredExperiencesWithDiagnosticDataEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "bing-search",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer", "Name": "DisableSearchBoxSuggestions", "Type": "DWord", "On": 1, "Off": null},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "Name": "BingSearchEnabled", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "telemetry",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "Name": "AllowTelemetry", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "activity-history",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "Name": "PublishUserActivities", "Type": "DWord", "On": 0, "Off": null},
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "Name": "UploadUserActivities", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "track-progs",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "Start_TrackProgs", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "inking-typing",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\InputPersonalization", "Name": "RestrictImplicitInkCollection", "Type": "DWord", "On": 1, "Off": 0},
+        {"Path": "HKCU:\\Software\\Microsoft\\InputPersonalization", "Name": "RestrictImplicitTextCollection", "Type": "DWord", "On": 1, "Off": 0},
+        {"Path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore", "Name": "HarvestContacts", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Input\\TIPC", "Name": "Enabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    }
+  ]
+}

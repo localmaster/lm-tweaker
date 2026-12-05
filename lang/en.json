@@ -1,0 +1,435 @@
+{
+  "Language": "English",
+  "Strings": {
+    "yes": "yes",
+    "mode.window": "window",
+    "mode.cli": "command line: {0}",
+    "log.start": "==== Start: {0}; {1} {2} (build {3}.{4}); user {5}; {6}",
+    "log.elevated": "elevated",
+    "log.notElevated": "not elevated",
+    "reg.none": "(none)",
+    "reg.default": "(default)",
+    "err.regPath": "Unsupported registry path: {0}",
+    "log.regSet": "    registry {0}: {1} -> '{2}'",
+    "log.regSetFailed": "    registry {0}: {1} -> '{2}' DENIED: {3}",
+    "log.regDeleted": "    registry {0}: {1} -> (deleted)",
+    "log.regKeyDeleted": "    registry {0} : key deleted",
+    "log.command": "    command: {0}",
+    "log.commandExit": "    command exited with code {0}",
+    "err.commandExit": "command exited with code {0}",
+    "log.stateSaved": "    state saved for undo: {0}",
+    "err.applyCheck": "the command ran, but the check shows the tweak was not applied",
+    "err.revertCheck": "the undo command ran, but the check shows the tweak is still applied",
+    "err.ucpd": "Windows did not allow writing: {0}. This looks like UCPD protection (the \"User Choice Protection Driver\"): it blocks third-party programs from changing certain registry values.",
+    "how.backup": "from backup",
+    "how.defaults": "Windows defaults",
+    "how.registered": "re-registered from the package copy on disk",
+    "how.winget": "no copy on disk — installation from the Microsoft Store started in a separate window",
+    "how.store": "no copy on disk — the app page in the Microsoft Store is open",
+    "how.web": "no copy on disk — the download page is open",
+    "err.noRestore": "no way to restore found",
+    "live.menu": "the system keeps a menu delay of {0} ms instead of {1}",
+    "live.animation": "the system did not accept the window animation setting",
+    "live.mouse": "the system did not accept the mouse acceleration setting",
+    "live.stickykeys": "the system did not accept the Sticky Keys setting",
+    "log.liveWarning": "  warning: {0} — will take effect after a new sign-in",
+    "log.explorerRestart": "Restarting Explorer",
+    "log.explorerRestarted": "Explorer restarted.",
+    "log.appRemove": "    app: removing package {0} (folder {1})",
+    "log.appRegister": "    app: registering package from {0}",
+    "log.appRegisterFailed": "    app: registration failed: {0}",
+    "log.appWinget": "    app: winget install --id {0} --source msstore (separate window)",
+    "log.reportDone": "Report collected: {0}",
+    "log.error": "  ERROR: {0}",
+    "report.collecting": "Collecting the report (gpresult may take up to a minute)...",
+    "report.done": "Report: {0}",
+    "report.failed": "Could not collect the report: {0}",
+    "err.noApp": "No app '{0}' in apps.json",
+    "err.noTweak": "No tweak with Id '{0}'",
+    "err.needsAdmin": "'{0}' requires administrator rights",
+    "cli.notInstalled": "Not installed: {0}",
+    "cli.removed": "Removed: {0}",
+    "cli.restored": "Restore ({0}): {1}",
+    "cli.applied": "Applied: {0}",
+    "cli.reverted": "Undone ({0}): {1}",
+    "log.appRemoving": "Removing app: {0}",
+    "log.appRestoring": "Restoring app: {0}",
+    "log.applying": "Applying: {0} ({1})",
+    "log.reverting": "Undoing: {0} ({1})",
+    "log.applied": "Applied: {0}",
+    "log.reverted": "Undone ({0}): {1}",
+    "log.restoring": "Restoring: {0} ({1})…",
+    "log.restored": "Restore ({0}): {1}",
+    "log.removing": "Removing: {0} ({1})…",
+    "log.removed": "Removed: {0}",
+    "log.itemError": "ERROR — {0}: {1}",
+    "log.notApplied": "NOT APPLIED — {0}: {1}",
+    "err.verifyApply": "after applying, the check shows the previous state",
+    "err.verifyRevert": "after undoing, the check shows the tweak is still in effect",
+    "log.summary": "Result: applied {0} of {1}",
+    "log.summaryFailed": ", failed {0}",
+    "log.summaryWaiting": ", waiting for installation from the Store {0} (click \"Reset selection\" afterwards)",
+    "log.removeCancelled": "App removal cancelled.",
+    "log.reread": "State re-read from the system.",
+    "log.languageChanged": "Language: {0}",
+    "log.shortcuts": "Shortcuts created: {0} and {1}. They start LMTweaker without a console window.",
+    "log.shortcutsFailed": "ERROR creating shortcuts: {0}",
+    "log.elevateCancelled": "Elevation cancelled.",
+    "log.loaded": "Loaded tweaks: {0}, apps: {1}. Backups: {2}. Log: {3}",
+    "log.loadedShort": "Loaded tweaks: {0}, apps: {1}.",
+    "msg.confirmRemove": "These apps will be removed:\n{0}\n\nYou can restore them by checking them again. Continue?",
+    "msg.failed": "{0}.\n\nNot applied:\n{1}\n\nThese items are highlighted in red; their tabs show the ⚠ mark.",
+    "msg.restartExplorer": "Some tweaks take effect after Explorer restarts. Restart it now? Open File Explorer windows will close.",
+    "ui.language": "Language:",
+    "ui.theme": "Theme:",
+    "ui.themeSystem": "System",
+    "ui.themeLight": "Light",
+    "ui.themeDark": "Dark",
+    "ui.search": "Search:",
+    "ui.elevate": "Restart as administrator",
+    "ui.adminYes": "Running as administrator",
+    "ui.adminNo": "Standard user — PC-wide tweaks are unavailable",
+    "ui.apply": "Apply",
+    "ui.reset": "Reset selection",
+    "ui.restartExplorer": "Restart Explorer",
+    "ui.report": "Collect report",
+    "ui.reportTip": "A zip on the desktop for troubleshooting: logs, state of tweaks and apps, system info, gpresult, UCPD",
+    "ui.backup": "Logs and backups",
+    "ui.backupTip": "Folder with action logs (logs) and backups for undo",
+    "ui.shortcuts": "Create shortcuts",
+    "ui.shortcutsTip": "Shortcut on the desktop and in the Start menu: starts without a console window",
+    "ui.shortcutDescription": "LMTweaker — Windows tweaks",
+    "ui.pending": "Changes to apply: {0}",
+    "ui.pendingFailed": "Not applied: {0} — highlighted in red",
+    "ui.noChanges": "No changes",
+    "ui.rowFailed": "⚠ Not applied: {0}",
+    "ui.badgeAdmin": "administrator",
+    "ui.badgeExplorer": "Explorer",
+    "ui.tipCommand": "Command: {0}",
+    "ui.appsHint": "Checked — the app is installed. Uncheck to remove it; check to restore it. Removal is for the current user only.",
+    "ui.appVersion": "version {0}",
+    "ui.appRemovedBackup": "removed (backup available)",
+    "ui.appNotInstalled": "not installed",
+    "ui.appSystem": "system app, cannot be removed",
+    "err.tabFile": "Cannot read tab file {0}: {1}",
+    "ui.reportBug": "🐞 Report a bug",
+    "ui.suggest": "💡 Suggest an improvement",
+    "ui.support": "♥ Support the author",
+    "ui.comingSoon": "Coming soon"
+  },
+  "Categories": {
+    "notifications": "Notifications & ads",
+    "privacy": "Privacy",
+    "ai": "AI",
+    "explorer": "File Explorer",
+    "taskbar": "Taskbar",
+    "system": "System",
+    "performance": "Performance",
+    "apps": "Apps",
+    "microsoft": "Microsoft services"
+  },
+  "Tweaks": {
+    "scoobe": {
+      "Name": "Don't offer to \"finish setting up your device\"",
+      "Description": "Removes the SCOOBE screen \"Let's finish setting up your device\" that pops up after updates."
+    },
+    "welcome": {
+      "Name": "Don't show the Windows welcome experience",
+      "Description": "The \"What's new\" screen after updates and at sign-in."
+    },
+    "tips": {
+      "Name": "Turn off Windows tips and suggestions",
+      "Description": "\"Tips and suggestions\" notifications and pop-up hints."
+    },
+    "suggested-content": {
+      "Name": "Remove suggested content in Settings and Start",
+      "Description": "App suggestions in the Start menu and \"Recommended\" blocks in the Settings app."
+    },
+    "silent-apps": {
+      "Name": "Block silent installation of promoted apps",
+      "Description": "Windows will not install \"suggested\" Store apps on its own."
+    },
+    "lockscreen-tips": {
+      "Name": "Remove fun facts and tips on the lock screen",
+      "Description": "Captions and \"fun facts\" over the lock screen background."
+    },
+    "start-recommendations": {
+      "Name": "Remove tips and shortcut recommendations in Start",
+      "Description": "Settings → Personalization → Start → \"Show recommendations for tips, shortcuts, new apps\"."
+    },
+    "account-notifications": {
+      "Name": "Remove account notifications in Start",
+      "Description": "\"Sign in to your Microsoft account\" and \"Finish backing up\" reminders in the Start menu."
+    },
+    "advertising-id": {
+      "Name": "Turn off the advertising ID",
+      "Description": "Apps will not get an ID for personalized ads."
+    },
+    "tailored-experiences": {
+      "Name": "Turn off tailored experiences based on diagnostic data",
+      "Description": "Microsoft will not pick tips and ads based on diagnostic data."
+    },
+    "bing-search": {
+      "Name": "Turn off web search (Bing) in the Start menu",
+      "Description": "Start menu search looks only on this PC (DisableSearchBoxSuggestions policy). Requires an Explorer restart."
+    },
+    "ai-data-analysis": {
+      "Name": "Block screen snapshots for Recall",
+      "Description": "The \"Turn off saving snapshots for use with Windows\" policy for the current user."
+    },
+    "telemetry": {
+      "Name": "Telemetry: minimum level",
+      "Description": "AllowTelemetry=0 policy. On Pro/Home Windows treats it as \"Required diagnostic data\". Requires administrator rights."
+    },
+    "file-extensions": {
+      "Name": "Show file extensions",
+      "Description": "file.txt instead of file."
+    },
+    "hidden-files": {
+      "Name": "Show hidden files and folders",
+      "Description": "Protected system files stay hidden."
+    },
+    "launch-this-pc": {
+      "Name": "Open File Explorer to \"This PC\"",
+      "Description": "File Explorer opens with the list of drives instead of \"Home\"."
+    },
+    "classic-context-menu": {
+      "Name": "Classic context menu (like Windows 10)",
+      "Description": "Full right-click menu without \"Show more options\". Since 26H2 two registry keys are needed — both are set. Requires an Explorer restart."
+    },
+    "taskbar-left": {
+      "Name": "Start button on the left",
+      "Description": "Taskbar icons are aligned to the left."
+    },
+    "task-view-button": {
+      "Name": "Hide the Task View button",
+      "Description": "Virtual desktops stay available with Win+Tab."
+    },
+    "search-icon": {
+      "Name": "Taskbar search: icon only",
+      "Description": "A compact button instead of the wide search box."
+    },
+    "widgets-off": {
+      "Name": "Turn off widgets (news and weather)",
+      "Description": "The policy removes widgets for all users. Requires administrator rights and an Explorer restart. Newer Windows builds may block writing it (UCPD) — then remove \"Widgets\" on the Apps tab."
+    },
+    "end-task": {
+      "Name": "\"End task\" in the taskbar right-click menu",
+      "Description": "Close a frozen program right from the taskbar."
+    },
+    "dark-theme": {
+      "Name": "Dark theme for Windows and apps",
+      "Description": "Same as Settings → Personalization → Colors → Dark."
+    },
+    "sticky-keys": {
+      "Name": "Don't ask about Sticky Keys after pressing Shift 5 times",
+      "Description": "The \"Turn on Sticky Keys?\" dialog will no longer appear. Takes effect immediately."
+    },
+    "mouse-acceleration": {
+      "Name": "Turn off mouse acceleration",
+      "Description": "Clears \"Enhance pointer precision\". Takes effect immediately."
+    },
+    "fast-startup": {
+      "Name": "Turn off Fast Startup",
+      "Description": "Shutdown becomes a full shutdown: fewer oddities with drivers and dual boot. Requires administrator rights."
+    },
+    "activity-history": {
+      "Name": "Turn off Activity History",
+      "Description": "Windows will not collect and send the history of opened apps and files. Requires administrator rights."
+    },
+    "track-progs": {
+      "Name": "Don't track app launches",
+      "Description": "Windows stops remembering frequently launched programs; the \"Most used\" list in Start becomes empty."
+    },
+    "inking-typing": {
+      "Name": "Turn off inking and typing data collection",
+      "Description": "The handwriting and typing dictionary is not collected or sent to Microsoft."
+    },
+    "compact-explorer": {
+      "Name": "Compact view",
+      "Description": "Less spacing between rows in file lists — more files on screen."
+    },
+    "clock-seconds": {
+      "Name": "Seconds in the taskbar clock",
+      "Description": "The clock shows HH:MM:SS."
+    },
+    "aero-shake": {
+      "Name": "Don't minimize windows by shaking",
+      "Description": "Shaking a window by its title bar will not minimize the other windows."
+    },
+    "long-paths": {
+      "Name": "Allow long paths (over 260 characters)",
+      "Description": "Useful for git, node_modules and deep folders. Requires administrator rights."
+    },
+    "no-lock-screen": {
+      "Name": "Turn off the lock screen",
+      "Description": "After power-on or locking, the sign-in box appears right away, without the picture and clock. Requires administrator rights."
+    },
+    "no-auto-reboot": {
+      "Name": "Don't restart for updates while you're signed in",
+      "Description": "Windows Update will not restart the PC on its own while a user is signed in. Requires administrator rights."
+    },
+    "no-driver-updates": {
+      "Name": "Don't install drivers through Windows Update",
+      "Description": "Drivers (for example, graphics) will not be replaced automatically. Requires administrator rights."
+    },
+    "menu-delay": {
+      "Name": "Open menus faster",
+      "Description": "Submenu delay of 100 ms instead of 400. Takes effect immediately."
+    },
+    "no-animations": {
+      "Name": "Turn off window and taskbar animations",
+      "Description": "Windows minimize and maximize instantly. Noticeable on slow PCs and over RDP. Window animations — immediately, taskbar — after an Explorer restart."
+    },
+    "no-transparency": {
+      "Name": "Turn off transparency",
+      "Description": "Start, taskbar and windows without transparency effects: less GPU load, longer battery life."
+    },
+    "startup-delay": {
+      "Name": "Run startup apps without delay",
+      "Description": "By default Windows holds back startup programs for a few seconds after sign-in."
+    },
+    "power-high-performance": {
+      "Name": "\"High performance\" power plan",
+      "Description": "The CPU does not drop its clock as aggressively. On a laptop — at the cost of battery. Undo restores the previous plan."
+    },
+    "hibernation-off": {
+      "Name": "Turn off hibernation",
+      "Description": "Deletes hiberfil.sys and frees disk space roughly the size of RAM. The \"Hibernate\" option disappears. Requires administrator rights."
+    },
+    "game-dvr": {
+      "Name": "Turn off background game recording (Game DVR)",
+      "Description": "Xbox Game Bar does not keep the last minutes of gameplay in memory. Screenshots with Win+Alt+PrtSc still work."
+    },
+    "hags": {
+      "Name": "Hardware-accelerated GPU scheduling",
+      "Description": "The graphics card manages its own memory: lower latency in games. Requires driver support, administrator rights and a restart."
+    },
+    "edge-background": {
+      "Name": "Stop Edge from running in the background",
+      "Description": "Edge does not pre-launch at sign-in and does not stay in memory after closing. Requires administrator rights."
+    },
+    "delivery-optimization": {
+      "Name": "Don't share updates with other PCs",
+      "Description": "Delivery Optimization downloads updates only from Microsoft servers and does not upload them to other PCs. Requires administrator rights."
+    },
+    "storage-sense": {
+      "Name": "Turn on Storage Sense",
+      "Description": "Windows deletes temporary files and old Recycle Bin content by itself when space runs low."
+    },
+    "copilot-button": {
+      "Name": "Remove the Copilot button from the taskbar",
+      "Description": "For builds where Copilot is a taskbar button; in newer builds Copilot is a regular app — remove it on the Apps tab."
+    },
+    "copilot-legacy": {
+      "Name": "Turn off Copilot in Windows (policy)",
+      "Description": "The \"Turn off Windows Copilot\" policy removes the built-in Copilot sidebar. Microsoft marked it as deprecated; on newer builds it does not work everywhere."
+    },
+    "recall-component": {
+      "Name": "Block the Recall component",
+      "Description": "Recall cannot be turned on; the component is removed after a restart. Makes sense on Copilot+ PCs. Requires administrator rights."
+    },
+    "click-to-do": {
+      "Name": "Turn off Click to Do",
+      "Description": "AI actions on on-screen text and images (Win + click). Changes nothing on PCs without Copilot+."
+    },
+    "settings-agent": {
+      "Name": "Turn off the AI agent in Settings",
+      "Description": "Search in the Settings app without the AI assistant that changes settings by itself. A policy from preview builds; requires administrator rights."
+    },
+    "paint-ai": {
+      "Name": "Turn off AI in Paint",
+      "Description": "Cocreator, generative fill and Image Creator. Requires administrator rights."
+    },
+    "notepad-ai": {
+      "Name": "Turn off AI in Notepad",
+      "Description": "Removes Copilot and \"Rewrite\" from Notepad. Requires administrator rights."
+    },
+    "edge-copilot": {
+      "Name": "Remove Copilot and the sidebar from Edge",
+      "Description": "Edge policies: no sidebar (it holds the Copilot button) and no AI writing assistant. Requires administrator rights."
+    },
+    "typing-insights": {
+      "Name": "Turn off typing insights",
+      "Description": "Windows does not analyze how you type (autocorrect and suggestion statistics)."
+    }
+  },
+  "Apps": {
+    "MicrosoftWindows.Client.WebExperience": {
+      "DisplayName": "Widgets (news and weather)",
+      "Description": "The Windows Web Experience package: the widgets board and its taskbar button. A reliable replacement for the policy if Windows blocks it."
+    },
+    "Microsoft.BingNews": {
+      "DisplayName": "News (Microsoft Start)",
+      "Description": "Microsoft news feed."
+    },
+    "Microsoft.BingWeather": {
+      "DisplayName": "Weather",
+      "Description": "Weather forecast from MSN."
+    },
+    "Microsoft.MicrosoftSolitaireCollection": {
+      "DisplayName": "Microsoft Solitaire Collection",
+      "Description": "Solitaire games with ads and a subscription."
+    },
+    "Clipchamp.Clipchamp": {
+      "DisplayName": "Clipchamp",
+      "Description": "Video editor that works through a Microsoft account."
+    },
+    "Microsoft.GetHelp": {
+      "DisplayName": "Get Help",
+      "Description": "The \"Get Help\" support app."
+    },
+    "Microsoft.Getstarted": {
+      "DisplayName": "Tips",
+      "Description": "Hints about Windows features."
+    },
+    "Microsoft.WindowsFeedbackHub": {
+      "DisplayName": "Feedback Hub",
+      "Description": "Sending feedback to Microsoft. Needed by Windows Insider Program members."
+    },
+    "Microsoft.MicrosoftOfficeHub": {
+      "DisplayName": "Microsoft 365 (Office)",
+      "Description": "Office and Microsoft 365 subscription storefront. Does not remove Office itself."
+    },
+    "Microsoft.Copilot": {
+      "DisplayName": "Copilot",
+      "Description": "Microsoft's AI assistant app."
+    },
+    "Microsoft.OutlookForWindows": {
+      "DisplayName": "Outlook (new)",
+      "Description": "Mail and calendar. Classic Outlook from Office is not affected."
+    },
+    "MSTeams": {
+      "DisplayName": "Microsoft Teams",
+      "Description": "Chat and video calls. Not in the Store; restored from the Microsoft website."
+    },
+    "Microsoft.Todos": {
+      "DisplayName": "Microsoft To Do",
+      "Description": "Task lists."
+    },
+    "Microsoft.YourPhone": {
+      "DisplayName": "Phone Link",
+      "Description": "Calls, SMS and notifications from your phone. Without it the phone panel in the Start menu disappears."
+    },
+    "Microsoft.PowerAutomateDesktop": {
+      "DisplayName": "Power Automate",
+      "Description": "Desktop automation."
+    },
+    "Microsoft.WindowsMaps": {
+      "DisplayName": "Maps",
+      "Description": "Bing Maps."
+    },
+    "Microsoft.GamingApp": {
+      "DisplayName": "Xbox",
+      "Description": "Xbox / Game Pass store and game library."
+    },
+    "Microsoft.XboxGamingOverlay": {
+      "DisplayName": "Xbox Game Bar",
+      "Description": "Gaming overlay on Win+G: screen recording, FPS counter."
+    },
+    "Microsoft.MicrosoftStickyNotes": {
+      "DisplayName": "Sticky Notes",
+      "Description": "Sticky notes on the desktop."
+    }
+  }
+}

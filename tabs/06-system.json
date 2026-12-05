@@ -1,0 +1,66 @@
+{
+  "Id": "system",
+  "Type": "tweaks",
+  "Items": [
+    {
+      "Id": "dark-theme",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "Name": "AppsUseLightTheme", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "Name": "SystemUsesLightTheme", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "sticky-keys",
+      "Live": "stickykeys",
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys", "Name": "Flags", "Type": "String", "On": "506", "Off": "510"}
+      ]
+    },
+    {
+      "Id": "mouse-acceleration",
+      "Live": "mouse",
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\Mouse", "Name": "MouseSpeed", "Type": "String", "On": "0", "Off": "1"},
+        {"Path": "HKCU:\\Control Panel\\Mouse", "Name": "MouseThreshold1", "Type": "String", "On": "0", "Off": "6"},
+        {"Path": "HKCU:\\Control Panel\\Mouse", "Name": "MouseThreshold2", "Type": "String", "On": "0", "Off": "10"}
+      ]
+    },
+    {
+      "Id": "fast-startup",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power", "Name": "HiberbootEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "aero-shake",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "DisallowShaking", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "long-paths",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem", "Name": "LongPathsEnabled", "Type": "DWord", "On": 1, "Off": 0}
+      ]
+    },
+    {
+      "Id": "no-lock-screen",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization", "Name": "NoLockScreen", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "no-auto-reboot",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "Name": "NoAutoRebootWithLoggedOnUsers", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "no-driver-updates",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "Name": "ExcludeWUDriversInQualityUpdate", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    }
+  ]
+}

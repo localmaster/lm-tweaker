@@ -1,0 +1,64 @@
+{
+  "Id": "notifications",
+  "Type": "tweaks",
+  "Items": [
+    {
+      "Id": "scoobe",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement", "Name": "ScoobeSystemSettingEnabled", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "welcome",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SubscribedContent-310093Enabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "tips",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SubscribedContent-338389Enabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SoftLandingEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "suggested-content",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SubscribedContent-338388Enabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SubscribedContent-338393Enabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SubscribedContent-353694Enabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SubscribedContent-353696Enabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SystemPaneSuggestionsEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "silent-apps",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SilentInstalledAppsEnabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "OemPreInstalledAppsEnabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "PreInstalledAppsEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "lockscreen-tips",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "RotatingLockScreenOverlayEnabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "Name": "SubscribedContent-338387Enabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "start-recommendations",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "Start_IrisRecommendations", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "account-notifications",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "Start_AccountNotifications", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    }
+  ]
+}

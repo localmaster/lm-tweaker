@@ -1,0 +1,48 @@
+{
+  "Id": "taskbar",
+  "Type": "tweaks",
+  "Items": [
+    {
+      "Id": "taskbar-left",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "TaskbarAl", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "task-view-button",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "ShowTaskViewButton", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "search-icon",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "Name": "SearchboxTaskbarMode", "Type": "DWord", "On": 1, "Off": 2}
+      ]
+    },
+    {
+      "Id": "widgets-off",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh", "Name": "AllowNewsAndInterests", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "end-task",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings", "Name": "TaskbarEndTask", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "clock-seconds",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "ShowSecondsInSystemClock", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    }
+  ]
+}

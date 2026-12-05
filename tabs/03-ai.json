@@ -1,0 +1,70 @@
+{
+  "Id": "ai",
+  "Type": "tweaks",
+  "Items": [
+    {
+      "Id": "ai-data-analysis",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "DisableAIDataAnalysis", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "copilot-button",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "ShowCopilotButton", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "copilot-legacy",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "Name": "TurnOffWindowsCopilot", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "recall-component",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "AllowRecallEnablement", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "click-to-do",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "DisableClickToDo", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "settings-agent",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "DisableSettingsAgent", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "paint-ai",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "Name": "DisableCocreator", "Type": "DWord", "On": 1, "Off": null},
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "Name": "DisableGenerativeFill", "Type": "DWord", "On": 1, "Off": null},
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "Name": "DisableImageCreator", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "notepad-ai",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\WindowsNotepad", "Name": "DisableAIFeatures", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "edge-copilot",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "Name": "HubsSidebarEnabled", "Type": "DWord", "On": 0, "Off": null},
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "Name": "ComposeInlineEnabled", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "typing-insights",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\input\\Settings", "Name": "InsightsEnabled", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    }
+  ]
+}

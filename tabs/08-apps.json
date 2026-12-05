@@ -1,0 +1,16 @@
+{
+  "Id": "apps",
+  "Type": "apps",
+  "Items": [
+    {"Name": "MicrosoftWindows.Client.WebExperience", "StoreId": "9MSSGKG348SP"},
+    {"Name": "Microsoft.BingNews", "StoreId": "9WZDNCRFHVFW"},
+    {"Name": "Microsoft.BingWeather", "StoreId": "9WZDNCRFJ3Q2"},
+    {"Name": "Microsoft.MicrosoftSolitaireCollection", "StoreId": "9WZDNCRFHWD2"},
+    {"Name": "Clipchamp.Clipchamp", "StoreId": "9P1J8S7CCWWT"},
+    {"Name": "Microsoft.GetHelp", "StoreId": "9PKDZBMV1H3T"},
+    {"Name": "Microsoft.Getstarted", "StoreId": "9WZDNCRDTBJJ"},
+    {"Name": "Microsoft.WindowsFeedbackHub", "StoreId": "9NBLGGH4R32N"},
+    {"Name": "Microsoft.MicrosoftOfficeHub", "StoreId": "9WZDNCRD29V9"},
+    {"Name": "Microsoft.Copilot", "StoreId": "9NHT9RB2F4HD"}
+  ]
+}

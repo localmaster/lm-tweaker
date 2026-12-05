@@ -1,0 +1,85 @@
+{
+  "Id": "performance",
+  "Type": "tweaks",
+  "Items": [
+    {
+      "Id": "menu-delay",
+      "Live": "menu",
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\Desktop", "Name": "MenuShowDelay", "Type": "String", "On": "100", "Off": "400"}
+      ]
+    },
+    {
+      "Id": "no-animations",
+      "Live": "animation",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "Name": "MinAnimate", "Type": "String", "On": "0", "Off": "1"},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "TaskbarAnimations", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "no-transparency",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "Name": "EnableTransparency", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "startup-delay",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize", "Name": "StartupDelayInMSec", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "power-high-performance",
+      "Commands": {
+        "Test": "(powercfg /getactivescheme) -match '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'",
+        "Save": "if ((powercfg /getactivescheme) -match '([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})') { $Matches[1] }",
+        "Apply": "powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c | Out-Null; if ($LASTEXITCODE) { powercfg /duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c | Out-Null; powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c | Out-Null }",
+        "Restore": "powercfg /setactive $State | Out-Null",
+        "Revert": "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e | Out-Null"
+      }
+    },
+    {
+      "Id": "hibernation-off",
+      "Admin": true,
+      "Commands": {
+        "Test": "-not (Test-Path -LiteralPath \"$env:SystemDrive\\hiberfil.sys\")",
+        "Apply": "powercfg /hibernate off",
+        "Revert": "powercfg /hibernate on"
+      }
+    },
+    {
+      "Id": "game-dvr",
+      "Entries": [
+        {"Path": "HKCU:\\System\\GameConfigStore", "Name": "GameDVR_Enabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "Name": "AppCaptureEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "hags",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "Name": "HwSchMode", "Type": "DWord", "On": 2, "Off": null}
+      ]
+    },
+    {
+      "Id": "edge-background",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "Name": "StartupBoostEnabled", "Type": "DWord", "On": 0, "Off": null},
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "Name": "BackgroundModeEnabled", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "delivery-optimization",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "Name": "DODownloadMode", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "storage-sense",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy", "Name": "01", "Type": "DWord", "On": 1, "Off": 0}
+      ]
+    }
+  ]
+}
