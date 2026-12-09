@@ -1,0 +1,141 @@
+{
+  "Id": "risky",
+  "Type": "tweaks",
+  "Risky": true,
+  "Items": [
+    {
+      "Id": "defender-off",
+      "Admin": true,
+      "Commands": {
+        "Test": "Test-DefenderOff",
+        "Save": "Get-DefenderPolicyState",
+        "Apply": "Disable-DefenderProtection",
+        "Restore": "Enable-DefenderProtection $State",
+        "Revert": "Enable-DefenderProtection"
+      }
+    },
+    {
+      "Id": "auto-updates-off",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "Name": "NoAutoUpdate", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "vbs-off",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard", "Name": "EnableVirtualizationBasedSecurity", "Type": "DWord", "On": 0, "Off": null},
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity", "Name": "Enabled", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "hypervisor-off",
+      "Admin": true,
+      "Commands": {
+        "Test": "(bcdedit /enum '{current}' | Out-String) -match 'hypervisorlaunchtype\\s+Off'",
+        "Save": "$m = [regex]::Match((bcdedit /enum '{current}' | Out-String), 'hypervisorlaunchtype\\s+(\\S+)'); if ($m.Success) { $m.Groups[1].Value } else { 'none' }",
+        "Apply": "bcdedit /set '{current}' hypervisorlaunchtype off | Out-Null",
+        "Restore": "if ($State -eq 'none') { bcdedit /deletevalue '{current}' hypervisorlaunchtype | Out-Null } else { bcdedit /set '{current}' hypervisorlaunchtype $State | Out-Null }",
+        "Revert": "bcdedit /set '{current}' hypervisorlaunchtype auto | Out-Null"
+      }
+    },
+    {
+      "Id": "spectre-off",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "Name": "FeatureSettingsOverride", "Type": "DWord", "On": 3, "Off": null},
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "Name": "FeatureSettingsOverrideMask", "Type": "DWord", "On": 3, "Off": null}
+      ]
+    },
+    {
+      "Id": "uac-no-prompt",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", "Name": "ConsentPromptBehaviorAdmin", "Type": "DWord", "On": 0, "Off": 5}
+      ]
+    },
+    {
+      "Id": "smartscreen-off",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "Name": "EnableSmartScreen", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "search-indexing-off",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\WSearch", "Name": "Start", "Type": "DWord", "On": 4, "Off": 2}
+      ]
+    },
+    {
+      "Id": "sysmain-off",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\SysMain", "Name": "Start", "Type": "DWord", "On": 4, "Off": 2}
+      ]
+    },
+    {
+      "Id": "reserved-storage-off",
+      "Admin": true,
+      "Commands": {
+        "Test": "(Get-WindowsReservedStorageState).ReservedStorageState -eq 'Disabled'",
+        "Save": "[string](Get-WindowsReservedStorageState).ReservedStorageState",
+        "Apply": "Set-ReservedStorage Disabled",
+        "Restore": "Set-ReservedStorage $State",
+        "Revert": "Set-ReservedStorage Enabled"
+      }
+    },
+    {
+      "Id": "power-throttling-off",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling", "Name": "PowerThrottlingOff", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "network-throttling-off",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "Name": "NetworkThrottlingIndex", "Type": "DWord", "On": -1, "Off": 10},
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "Name": "SystemResponsiveness", "Type": "DWord", "On": 10, "Off": 20}
+      ]
+    },
+    {
+      "Id": "priority-separation",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl", "Name": "Win32PrioritySeparation", "Type": "DWord", "On": 38, "Off": 2}
+      ]
+    },
+    {
+      "Id": "fullscreen-optimizations-off",
+      "Entries": [
+        {"Path": "HKCU:\\System\\GameConfigStore", "Name": "GameDVR_FSEBehaviorMode", "Type": "DWord", "On": 2, "Off": null},
+        {"Path": "HKCU:\\System\\GameConfigStore", "Name": "GameDVR_HonorUserFSEBehaviorMode", "Type": "DWord", "On": 1, "Off": null},
+        {"Path": "HKCU:\\System\\GameConfigStore", "Name": "GameDVR_DXGIHonorFSEWindowsCompatible", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "prefer-ipv4",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters", "Name": "DisabledComponents", "Type": "DWord", "On": 32, "Off": null}
+      ]
+    },
+    {
+      "Id": "auto-end-tasks",
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\Desktop", "Name": "AutoEndTasks", "Type": "String", "On": "1", "Off": null}
+      ]
+    },
+    {
+      "Id": "clean-windows-old",
+      "Admin": true,
+      "Action": true,
+      "FreeSpace": true,
+      "Commands": {
+        "Apply": "Clear-WindowsOld"
+      }
+    },
+    {
+      "Id": "clean-restore-points",
+      "Admin": true,
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-ShadowStorageUsed",
+        "Apply": "Clear-OldRestorePoints"
+      }
+    }
+  ]
+}

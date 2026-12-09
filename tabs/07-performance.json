@@ -44,9 +44,9 @@
       "Id": "hibernation-off",
       "Admin": true,
       "Commands": {
-        "Test": "-not (Test-Path -LiteralPath \"$env:SystemDrive\\hiberfil.sys\")",
+        "Test": "(Get-ItemProperty -LiteralPath 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power' -Name HibernateEnabled -ErrorAction SilentlyContinue).HibernateEnabled -eq 0",
         "Apply": "powercfg /hibernate off",
-        "Revert": "powercfg /hibernate on"
+        "Revert": "cmd.exe /c \"powercfg /hibernate on >nul 2>&1\"; if ($LASTEXITCODE) { $global:LASTEXITCODE = 0; Set-ItemProperty -LiteralPath 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power' -Name HibernateEnabled -Value 1 -Type DWord }"
       }
     },
     {
@@ -79,6 +79,24 @@
       "Id": "storage-sense",
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy", "Name": "01", "Type": "DWord", "On": 1, "Off": 0}
+      ]
+    },
+    {
+      "Id": "background-apps",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy", "Name": "LetAppsRunInBackground", "Type": "DWord", "On": 2, "Off": null}
+      ]
+    },
+    {
+      "Id": "last-access",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem", "Name": "NtfsDisableLastAccessUpdate", "Type": "DWord", "On": 1, "Off": -2147483646}
+      ]
+    },
+    {
+      "Id": "maps-update",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\Maps", "Name": "AutoUpdateEnabled", "Type": "DWord", "On": 0, "Off": 1}
       ]
     }
   ]

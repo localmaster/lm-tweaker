@@ -13,7 +13,7 @@
       "Id": "sticky-keys",
       "Live": "stickykeys",
       "Entries": [
-        {"Path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys", "Name": "Flags", "Type": "String", "On": "506", "Off": "510"}
+        {"Path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys", "Name": "Flags", "Type": "String", "On": "506", "Off": "510", "Mask": 4}
       ]
     },
     {
@@ -60,6 +60,57 @@
       "Id": "no-driver-updates",
       "Entries": [
         {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "Name": "ExcludeWUDriversInQualityUpdate", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "verbose-status",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", "Name": "VerboseStatus", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "bsod-details",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl", "Name": "DisplayParameters", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "autoplay-off",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers", "Name": "DisableAutoplay", "Type": "DWord", "On": 1, "Off": 0}
+      ]
+    },
+    {
+      "Id": "default-printer",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows", "Name": "LegacyDefaultPrinterMode", "Type": "DWord", "On": 1, "Off": 0}
+      ]
+    },
+    {
+      "Id": "snap-flyout",
+      "Explorer": true,
+      "MinBuild": 22000,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "EnableSnapAssistFlyout", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "prtscn-snipping",
+      "MinBuild": 22621,
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\Keyboard", "Name": "PrintScreenKeyForSnippingEnabled", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "alt-tab-edge",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "MultiTaskingAltTabFilter", "Type": "DWord", "On": 3, "Off": null}
+      ]
+    },
+    {
+      "Id": "mouse-hover",
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\Mouse", "Name": "MouseHoverTime", "Type": "String", "On": "100", "Off": "400"}
       ]
     }
   ]

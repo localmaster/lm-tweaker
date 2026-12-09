@@ -1,6 +1,17 @@
 {
   "Language": "English",
   "Strings": {
+    "ui.badgeAction": "one-time",
+    "ui.actionSize": "Can be freed now: {0}",
+    "log.cleaned": "{0}: freed {1}",
+    "log.done": "Done: {0}",
+    "cli.cleaned": "Done: {0}, freed {1}",
+    "err.actionNoRevert": "this is a one-time action, there is nothing to undo",
+    "size.mb": "{0} MB",
+    "size.gb": "{0} GB",
+    "log.running": "Running: {0}…",
+    "note.browsersRunning": "The cache of running browsers was not cleaned: {0}. Close them and run the cleanup again",
+    "err.noCleanupHandler": "this Windows has no \"Previous Windows installation(s)\" cleanup handler",
     "yes": "yes",
     "mode.window": "window",
     "mode.cli": "command line: {0}",
@@ -143,7 +154,21 @@
     "err.logonCheck": "the account or password is wrong: {0}",
     "err.lsa": "could not save the password to the LSA store: {0}",
     "cli.logonUser": "Account for automatic sign-in [{0}]",
-    "cli.logonPassword": "Password (empty if the account has none)"
+    "cli.logonPassword": "Password (empty if the account has none)",
+    "err.reservedInUse": "Windows considers reserved storage in use right now and does not allow turning it off (0x800f0975). Nothing was changed. Try again later, after updates install and a restart; on Windows 10 this limit can be permanent",
+    "err.tamperOn": "Tamper Protection is on, so Windows does not allow turning protection off. Turn it off in Windows Security → Virus & threat protection → Manage settings → Tamper Protection, then apply again",
+    "no": "no",
+    "ver.min": "Windows {0} and later",
+    "ver.max": "up to Windows {0}",
+    "ver.range": "Windows {0} – {1}",
+    "ui.notForThisWindows": "Not for this Windows version: needs {0}.",
+    "err.unsupported": "Not for {0}: needs {1}",
+    "log.supportedCount": "{0}: {1} of {2} tweaks are available for this Windows version.",
+    "ui.badgeRisky": "risky",
+    "ui.riskyHint": "These tweaks speed Windows up at the cost of security or stability. Read the description of each one; every change is backed up and can be undone by unchecking it.",
+    "msg.confirmRisky": "These risky tweaks will be applied:\n{0}\n\nThey lower security or stability. Continue?",
+    "log.riskyCancelled": "Applying risky tweaks cancelled.",
+    "err.riskyNeedsAccept": "'{0}' is a risky tweak: add -AcceptRisk to apply it"
   },
   "Categories": {
     "notifications": "Notifications & ads",
@@ -155,7 +180,8 @@
     "performance": "Performance",
     "apps": "Apps",
     "microsoft": "Microsoft services",
-    "improvements": "Enhancements"
+    "improvements": "Enhancements",
+    "risky": "Risky"
   },
   "Tweaks": {
     "scoobe": {
@@ -251,8 +277,8 @@
       "Description": "Same as Settings → Personalization → Colors → Dark."
     },
     "sticky-keys": {
-      "Name": "Don't ask about Sticky Keys after pressing Shift 5 times",
-      "Description": "The \"Turn on Sticky Keys?\" dialog will no longer appear. Takes effect immediately."
+      "Name": "Don't turn on Sticky Keys when pressing Shift 5 times",
+      "Description": "Pressing Shift five times will no longer turn Sticky Keys on or show the confirmation dialog. Takes effect immediately."
     },
     "mouse-acceleration": {
       "Name": "Turn off mouse acceleration",
@@ -382,9 +408,265 @@
       "Name": "Turn off typing insights",
       "Description": "Windows does not analyze how you type (autocorrect and suggestion statistics)."
     },
+    "clean-temp": {
+      "Name": "Clean up temporary files",
+      "Description": "Deletes temporary files of programs and Windows older than a day: the user TEMP folder and C:\\Windows\\Temp. Recent files and files in use are kept, since running programs and installers may still need them. One-time action: the box clears itself, there is nothing to undo. Requires administrator rights."
+    },
+    "clean-update-cache": {
+      "Name": "Clean up downloaded Windows updates",
+      "Description": "Deletes the files Windows Update has already downloaded (C:\\Windows\\SoftwareDistribution\\Download): once updates are installed they are not needed. Stops the Windows Update and BITS services for the cleanup and starts them again. If an update is not installed yet, Windows downloads it again. One-time action. Requires administrator rights."
+    },
+    "clean-recycle-bin": {
+      "Name": "Empty the Recycle Bin",
+      "Description": "Permanently deletes everything in the Recycle Bin on every disk. What is deleted cannot be brought back. One-time action."
+    },
+    "clean-browser-cache": {
+      "Name": "Clean up browser caches",
+      "Description": "The cache of Edge, Chrome, Yandex Browser, Opera and Opera GX, Brave, Vivaldi, Chromium, Atom, Firefox, Waterfox and LibreWolf, in every profile. History, passwords, bookmarks, sign-ins and site data are not touched; pages open a little slower the first time. A running browser is skipped: close it before the cleanup. One-time action."
+    },
+    "clean-thumbnail-cache": {
+      "Name": "Clean up the thumbnail and icon cache",
+      "Description": "Deletes File Explorer's cache of picture and video thumbnails and of icons; helps when thumbnails or icons look wrong. File Explorer closes for a second and opens again; Windows rebuilds the cache as you open folders. One-time action."
+    },
+    "clean-delivery-optimization": {
+      "Name": "Clean up the Delivery Optimization cache",
+      "Description": "Deletes the files Windows keeps to share updates with other computers on the network and the internet. Windows cleans it by itself, but not right away. One-time action. Requires administrator rights."
+    },
+    "clean-error-reports": {
+      "Name": "Delete error reports and memory dumps",
+      "Description": "Deletes error reports of Windows and programs and the memory dumps written after a blue screen (MEMORY.DMP, Minidump). If you are looking into a crash, save them first. One-time action. Requires administrator rights."
+    },
+    "clean-driver-leftovers": {
+      "Name": "Delete driver installer leftovers",
+      "Description": "Deletes the C:\\NVIDIA, C:\\AMD and C:\\Intel folders that driver installers unpack files into and leave behind. Installed drivers keep working. One-time action. Requires administrator rights."
+    },
+    "clean-component-store": {
+      "Name": "Clean up the Windows component store",
+      "Description": "Deletes old versions of system files replaced by updates (the WinSxS folder), as Disk Cleanup does. Installed updates can still be uninstalled. Takes from a few minutes to half an hour; the window does not respond meanwhile. One-time action. Requires administrator rights."
+    },
+    "clean-windows-old": {
+      "Name": "Delete the previous Windows version (Windows.old)",
+      "Description": "After a major update Windows keeps the previous version so you can go back to it (10–30 GB). Once deleted, going back is no longer possible. Deleted by Disk Cleanup itself, may take a few minutes. One-time action. Requires administrator rights."
+    },
+    "clean-restore-points": {
+      "Name": "Delete old restore points",
+      "Description": "Deletes all restore points of the system disk except the newest one. The system can no longer be restored to an earlier state. The size shown includes all points, the newest one too. One-time action. Requires administrator rights."
+    },
     "auto-logon": {
       "Name": "Sign in to Windows automatically",
       "Description": "Windows starts straight to the desktop: no password to type and nothing to click. LMTweaker asks for the account password once, checks it and keeps it in the protected LSA store, as netplwiz does (not as plain text in the registry). Anyone who turns the computer on gets this account, so do not use it on a laptop you carry around. Undoing turns automatic sign-in off and deletes the stored password. Requires administrator rights."
+    },
+    "defender-off": {
+      "Name": "Turn off Microsoft Defender protection",
+      "Description": "Turns off real-time protection, behaviour monitoring, scanning of downloads and cloud protection with sample submission to Microsoft. Before applying, turn off Tamper Protection: Windows Security → Virus & threat protection → Manage settings — otherwise Windows does not allow it. With no other antivirus, the computer is left without virus protection. Undo turns protection back on. Requires administrator rights."
+    },
+    "auto-updates-off": {
+      "Name": "Turn off automatic Windows updates",
+      "Description": "The \"Configure Automatic Updates\" policy set to disabled: Windows no longer downloads or installs updates by itself, security updates included. You can still check for and install them in Settings → Windows Update. Windows offers no way to turn off only security updates and keep the rest. Requires administrator rights."
+    },
+    "toast-off": {
+      "Name": "Turn off all pop-up notifications",
+      "Description": "App and system banners stop appearing; they still collect in the notification center."
+    },
+    "feedback-requests": {
+      "Name": "Never ask for feedback",
+      "Description": "Windows stops asking \"How likely are you to recommend Windows\"."
+    },
+    "settings-home": {
+      "Name": "Hide the Home page in Settings",
+      "Description": "Settings opens on System instead of the page with Microsoft account and OneDrive offers. Requires administrator rights."
+    },
+    "error-reporting": {
+      "Name": "Turn off Windows Error Reporting",
+      "Description": "Crash reports are not sent to Microsoft. Requires administrator rights."
+    },
+    "location": {
+      "Name": "Turn off location access",
+      "Description": "Apps and Windows cannot get the location of this PC (Settings > Privacy > Location). Requires administrator rights."
+    },
+    "cloud-search": {
+      "Name": "Search: do not look in Microsoft accounts",
+      "Description": "Windows search does not show results from OneDrive, Outlook and other services of a Microsoft or work account."
+    },
+    "search-highlights": {
+      "Name": "Search: turn off highlights",
+      "Description": "No daily pictures, holidays and trending searches in the search box and search window."
+    },
+    "hide-home": {
+      "Name": "Hide \"Home\" in File Explorer",
+      "Description": "Removes Home from the navigation pane. Requires an Explorer restart."
+    },
+    "hide-gallery": {
+      "Name": "Hide \"Gallery\" in File Explorer",
+      "Description": "Removes Gallery from the navigation pane. Requires an Explorer restart."
+    },
+    "item-checkboxes": {
+      "Name": "Check boxes to select files",
+      "Description": "A check box appears on files and folders for selecting several of them with the mouse."
+    },
+    "quick-access-recent": {
+      "Name": "Do not show recent files",
+      "Description": "Recently used files are not shown in Home / Quick access."
+    },
+    "quick-access-frequent": {
+      "Name": "Do not show frequent folders",
+      "Description": "Often used folders are not added to Home / Quick access."
+    },
+    "shortcut-suffix": {
+      "Name": "No \"- Shortcut\" in new shortcut names",
+      "Description": "New shortcuts are named like the file itself, without the \" - Shortcut\" ending."
+    },
+    "full-path-title": {
+      "Name": "Full path in the File Explorer title",
+      "Description": "The window title and the taskbar show the full folder path."
+    },
+    "never-combine": {
+      "Name": "Never combine taskbar buttons",
+      "Description": "Every window gets its own taskbar button with a label. Requires an Explorer restart."
+    },
+    "last-active-click": {
+      "Name": "Click a taskbar group to open the last window",
+      "Description": "One click on a button with several windows switches to the last used one instead of showing thumbnails."
+    },
+    "taskbar-badges": {
+      "Name": "No badges on taskbar buttons",
+      "Description": "Unread counters and other badges are not shown on app buttons."
+    },
+    "news-interests-off": {
+      "Name": "Turn off News and interests",
+      "Description": "Removes the weather and news button from the Windows 10 taskbar for all users. Requires administrator rights and an Explorer restart."
+    },
+    "cortana-button": {
+      "Name": "Hide the Cortana button",
+      "Description": "Removes the Cortana button from the Windows 10 taskbar. Requires an Explorer restart."
+    },
+    "verbose-status": {
+      "Name": "Detailed messages at sign-in and shutdown",
+      "Description": "Instead of \"Please wait\" Windows shows what it is doing (for example, which service it is stopping). Requires administrator rights."
+    },
+    "bsod-details": {
+      "Name": "Show details on the stop error screen",
+      "Description": "The blue (black) screen shows the error parameters and the driver that caused it. Requires administrator rights."
+    },
+    "autoplay-off": {
+      "Name": "Turn off AutoPlay",
+      "Description": "Nothing starts and no question appears when a USB drive, disc or phone is connected."
+    },
+    "default-printer": {
+      "Name": "Do not change the default printer",
+      "Description": "Windows stops making the last used printer the default one."
+    },
+    "snap-flyout": {
+      "Name": "No snap layouts on the maximize button",
+      "Description": "Hovering over the maximize button does not show the window layouts."
+    },
+    "prtscn-snipping": {
+      "Name": "Print Screen does not open the Snipping Tool",
+      "Description": "The Print Screen key copies the whole screen to the clipboard, as before. Takes effect after signing out."
+    },
+    "sync-provider-ads": {
+      "Name": "No OneDrive and Microsoft 365 ads in File Explorer",
+      "Description": "File Explorer stops showing offers from sync providers. Requires an Explorer restart."
+    },
+    "game-bar-tips": {
+      "Name": "No Game Bar tips at game start",
+      "Description": "The \"Press Win+G to open Game Bar\" hint no longer appears."
+    },
+    "diagtrack-service": {
+      "Name": "Stop the telemetry service",
+      "Description": "The \"Connected User Experiences and Telemetry\" (DiagTrack) service does not start. Requires administrator rights; takes effect after a restart."
+    },
+    "remote-assistance": {
+      "Name": "Turn off Remote Assistance",
+      "Description": "Nobody can be invited to connect to this PC through Windows Remote Assistance. Remote Desktop is not affected. Requires administrator rights."
+    },
+    "language-list": {
+      "Name": "Do not share the language list with websites",
+      "Description": "Websites do not get the list of your Windows languages for local content."
+    },
+    "online-speech": {
+      "Name": "Turn off online speech recognition",
+      "Description": "Voice input is not sent to Microsoft for recognition."
+    },
+    "copy-details": {
+      "Name": "Detailed copy dialog",
+      "Description": "The copy and move window opens with the speed chart and details."
+    },
+    "alt-tab-edge": {
+      "Name": "Alt+Tab: windows only, no Edge tabs",
+      "Description": "Alt+Tab shows open windows, not every Microsoft Edge tab."
+    },
+    "mouse-hover": {
+      "Name": "Faster tooltips and hover",
+      "Description": "Tooltips and hover effects react after 0.1 s instead of 0.4 s. Takes effect after signing out."
+    },
+    "background-apps": {
+      "Name": "Apps from the Store do not run in the background",
+      "Description": "Microsoft Store apps stop working in the background for all users; they may stop sending notifications while closed. Requires administrator rights."
+    },
+    "last-access": {
+      "Name": "Do not update the last access time of files",
+      "Description": "NTFS stops writing the access time on every read: fewer disk writes. Requires administrator rights; takes effect after a restart."
+    },
+    "maps-update": {
+      "Name": "Do not update offline maps automatically",
+      "Description": "Windows does not download map updates in the background. Requires administrator rights."
+    },
+    "vbs-off": {
+      "Name": "Turn off virtualization-based security and memory integrity",
+      "Description": "Speeds up games and old drivers, but removes the protection of the kernel from malicious drivers. If memory integrity was turned on with a UEFI lock, it stays on. Requires administrator rights and a restart."
+    },
+    "hypervisor-off": {
+      "Name": "Do not start the Hyper-V hypervisor",
+      "Description": "Frees the processor for games and other virtual machines (VirtualBox, VMware), but WSL 2, Hyper-V, Windows Sandbox, Android apps and virtualization-based security stop working. Requires administrator rights and a restart."
+    },
+    "spectre-off": {
+      "Name": "Turn off Spectre and Meltdown protection",
+      "Description": "Gives back a few percent of processor speed on older CPUs, but leaves the processor vulnerabilities open to malicious programs and websites. Requires administrator rights and a restart."
+    },
+    "uac-no-prompt": {
+      "Name": "Do not ask administrators for confirmation (UAC)",
+      "Description": "Programs get administrator rights without the confirmation window, including malicious ones. Requires administrator rights."
+    },
+    "smartscreen-off": {
+      "Name": "Turn off SmartScreen for apps and files",
+      "Description": "Windows stops checking downloaded programs against the list of known malicious ones. Requires administrator rights."
+    },
+    "search-indexing-off": {
+      "Name": "Turn off search indexing",
+      "Description": "Less disk and processor work in the background, but searching files and Outlook mail becomes slow and incomplete. Requires administrator rights; takes effect after a restart."
+    },
+    "sysmain-off": {
+      "Name": "Turn off SysMain (Superfetch)",
+      "Description": "Windows stops preloading often used programs into memory. Helps on slow hard disks during startup, on SSDs programs may start slower. Requires administrator rights; takes effect after a restart."
+    },
+    "reserved-storage-off": {
+      "Name": "Turn off reserved storage",
+      "Description": "Frees about 7 GB on the system disk, but Windows updates may fail when the disk is full. Requires administrator rights; Windows refuses the change while it considers the storage in use: this happens while updates install, and on Windows 10 often with no visible reason; restarting and cleanup do not help."
+    },
+    "power-throttling-off": {
+      "Name": "Turn off power throttling",
+      "Description": "Background programs always run at full speed: faster, but laptops use more battery and get warmer. Requires administrator rights and a restart."
+    },
+    "network-throttling-off": {
+      "Name": "Do not throttle the network during media playback",
+      "Description": "NetworkThrottlingIndex and SystemResponsiveness for games and streaming. The effect depends on the hardware and can be zero. Requires administrator rights and a restart."
+    },
+    "priority-separation": {
+      "Name": "More processor time for the active window",
+      "Description": "Win32PrioritySeparation = 0x26: short time slices with a boost for the foreground program. Background work (builds, rendering) may slow down. Requires administrator rights."
+    },
+    "fullscreen-optimizations-off": {
+      "Name": "Turn off fullscreen optimizations",
+      "Description": "Games run in true exclusive full screen. Can lower input lag in old games, but breaks overlays and fast Alt+Tab in some of them."
+    },
+    "prefer-ipv4": {
+      "Name": "Prefer IPv4 over IPv6",
+      "Description": "Connections try IPv4 first. Helps with a broken IPv6 at the provider, but some networks and services work only over IPv6. Requires administrator rights and a restart."
+    },
+    "auto-end-tasks": {
+      "Name": "Close programs at shutdown without asking",
+      "Description": "Windows does not wait for programs that block shutdown — unsaved documents in them are lost."
     }
   },
   "Apps": {

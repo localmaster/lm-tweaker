@@ -4,6 +4,7 @@
   "Items": [
     {
       "Id": "ai-data-analysis",
+      "MinBuild": 26100,
       "Entries": [
         {"Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "DisableAIDataAnalysis", "Type": "DWord", "On": 1, "Off": null}
       ]
@@ -11,36 +12,43 @@
     {
       "Id": "copilot-button",
       "Explorer": true,
+      "MinBuild": 22621,
+      "MaxBuild": 26099,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "ShowCopilotButton", "Type": "DWord", "On": 0, "Off": null}
       ]
     },
     {
       "Id": "copilot-legacy",
+      "MinBuild": 22621,
       "Entries": [
         {"Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "Name": "TurnOffWindowsCopilot", "Type": "DWord", "On": 1, "Off": null}
       ]
     },
     {
       "Id": "recall-component",
+      "MinBuild": 26100,
       "Entries": [
         {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "AllowRecallEnablement", "Type": "DWord", "On": 0, "Off": null}
       ]
     },
     {
       "Id": "click-to-do",
+      "MinBuild": 26100,
       "Entries": [
         {"Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "DisableClickToDo", "Type": "DWord", "On": 1, "Off": null}
       ]
     },
     {
       "Id": "settings-agent",
+      "MinBuild": 26100,
       "Entries": [
         {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "Name": "DisableSettingsAgent", "Type": "DWord", "On": 1, "Off": null}
       ]
     },
     {
       "Id": "paint-ai",
+      "MinBuild": 22000,
       "Entries": [
         {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "Name": "DisableCocreator", "Type": "DWord", "On": 1, "Off": null},
         {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "Name": "DisableGenerativeFill", "Type": "DWord", "On": 1, "Off": null},
@@ -49,6 +57,7 @@
     },
     {
       "Id": "notepad-ai",
+      "MinBuild": 22000,
       "Entries": [
         {"Path": "HKLM:\\SOFTWARE\\Policies\\WindowsNotepad", "Name": "DisableAIFeatures", "Type": "DWord", "On": 1, "Off": null}
       ]
@@ -62,6 +71,7 @@
     },
     {
       "Id": "typing-insights",
+      "MinBuild": 22000,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\input\\Settings", "Name": "InsightsEnabled", "Type": "DWord", "On": 0, "Off": null}
       ]

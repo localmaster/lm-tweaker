@@ -1,6 +1,7 @@
 ﻿# Tabs: one file per tab, tabs\NN-<Id>.json. NN sets the order of tabs in the window.
-# { "Id": "privacy", "Type": "tweaks" | "apps", "Items": [ ... ] }
-# Every loaded item gets a Category property equal to the tab Id.
+# { "Id": "privacy", "Type": "tweaks" | "apps", "Risky": true (optional), "Items": [ ... ] }
+# Every loaded item gets a Category property equal to the tab Id; items of a Risky tab also get Risky = true
+# (the window asks for confirmation before applying them, the command line needs -AcceptRisk).
 
 function Import-Tabs {
     <#
@@ -12,7 +13,10 @@ function Import-Tabs {
     foreach ($f in @(Get-ChildItem -LiteralPath $TabsDir -Filter '*.json' | Sort-Object Name)) {
         try { $tab = Get-Content -LiteralPath $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json }
         catch { throw (T 'err.tabFile' $f.Name $_.Exception.Message) }
-        foreach ($item in @($tab.Items)) { $item | Add-Member -NotePropertyName Category -NotePropertyValue $tab.Id -Force }
+        foreach ($item in @($tab.Items)) {
+            $item | Add-Member -NotePropertyName Category -NotePropertyValue $tab.Id -Force
+            if ($tab.Risky) { $item | Add-Member -NotePropertyName Risky -NotePropertyValue $true -Force }
+        }
         $tab
     }
 }

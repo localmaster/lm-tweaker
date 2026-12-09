@@ -50,6 +50,55 @@
         {"Path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore", "Name": "HarvestContacts", "Type": "DWord", "On": 0, "Off": 1},
         {"Path": "HKCU:\\Software\\Microsoft\\Input\\TIPC", "Name": "Enabled", "Type": "DWord", "On": 0, "Off": 1}
       ]
+    },
+    {
+      "Id": "error-reporting",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting", "Name": "Disabled", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "location",
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location", "Name": "Value", "Type": "String", "On": "Deny", "Off": "Allow"}
+      ]
+    },
+    {
+      "Id": "cloud-search",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings", "Name": "IsMSACloudSearchEnabled", "Type": "DWord", "On": 0, "Off": 1},
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings", "Name": "IsAADCloudSearchEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "search-highlights",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings", "Name": "IsDynamicSearchBoxEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "diagtrack-service",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack", "Name": "Start", "Type": "DWord", "On": 4, "Off": 2}
+      ]
+    },
+    {
+      "Id": "remote-assistance",
+      "Entries": [
+        {"Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance", "Name": "fAllowToGetHelp", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "language-list",
+      "Entries": [
+        {"Path": "HKCU:\\Control Panel\\International\\User Profile", "Name": "HttpAcceptLanguageOptOut", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "online-speech",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy", "Name": "HasAccepted", "Type": "DWord", "On": 0, "Off": 1}
+      ]
     }
   ]
 }

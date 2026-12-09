@@ -5,7 +5,8 @@ function Invoke-ApplyChanges {
     .SYNOPSIS
     Applies every changed row (tweaks and apps), verifies the result and reports it.
     .DESCRIPTION
-    1. Asks for confirmation if apps will be removed, and for the data of tweaks with Input (cancel = the item is skipped).
+    1. Asks for confirmation if apps will be removed or risky tweaks applied, and for the data of tweaks with Input
+       (cancel = the item is skipped).
     2. Applies / undoes tweaks, removes / restores apps; an error marks the row as failed.
     3. Broadcasts WM_SETTINGCHANGE, then re-reads the actual state of every changed row (reconciliation).
     4. Rebuilds the list, writes the summary, shows the failures and offers an Explorer restart if needed.
@@ -17,6 +18,12 @@ function Invoke-ApplyChanges {
         $list = ($toRemove | ForEach-Object { '  • ' + (Get-AppName $_.Item.App) }) -join "`n"
         $answer = [Windows.MessageBox]::Show($window, (T 'msg.confirmRemove' $list), 'LMTweaker', 'YesNo', 'Warning')
         if ($answer -ne 'Yes') { Write-Log (T 'log.removeCancelled'); return }
+    }
+    $risky = @($changed | Where-Object { $_.Kind -ne 'app' -and $_.CheckBox.IsChecked -and $_.Item.Risky })
+    if ($risky.Count) {
+        $list = ($risky | ForEach-Object { '  • ' + (Get-TweakName $_.Item) + ' — ' + (Get-TweakDescription $_.Item) }) -join "`n"
+        $answer = [Windows.MessageBox]::Show($window, (T 'msg.confirmRisky' $list), 'LMTweaker', 'YesNo', 'Warning')
+        if ($answer -ne 'Yes') { Write-Log (T 'log.riskyCancelled'); return }
     }
     $inputs = @{}
     foreach ($r in @($changed | Where-Object { $_.Kind -ne 'app' -and $_.CheckBox.IsChecked -and $_.Item.Input })) {
@@ -55,8 +62,17 @@ function Invoke-ApplyChanges {
             $name = Get-TweakName $r.Item
             if ($r.CheckBox.IsChecked) {
                 Write-FileLog (T 'log.applying' $r.Item.Id $name)
-                Invoke-TweakApply $r.Item $inputs[$r.Key]
-                Write-Log (T 'log.applied' $name)
+                if ($r.Item.Action) {
+                    # A cleanup can take minutes: say so before the window stops responding
+                    Write-Log (T 'log.running' $name)
+                    $window.Dispatcher.Invoke([Action]{}, [Windows.Threading.DispatcherPriority]::Background)
+                }
+                $freed = Invoke-TweakApply $r.Item $inputs[$r.Key]
+                if ($r.Item.Action) {
+                    Write-Log $(if ($null -ne $freed) { T 'log.cleaned' $name (Format-Size $freed) } else { T 'log.done' $name })
+                    if ($script:ActionNote) { Write-Log $script:ActionNote }
+                }
+                else { Write-Log (T 'log.applied' $name) }
             } else {
                 Write-FileLog (T 'log.reverting' $r.Item.Id $name)
                 $how = Invoke-TweakRevert $r.Item
@@ -76,6 +92,7 @@ function Invoke-ApplyChanges {
     $installed = Get-InstalledApps
     foreach ($r in $changed) {
         if ($script:Issues.ContainsKey($r.Key) -or $waiting.ContainsKey($r.Key)) { continue }
+        if ($r.Kind -ne 'app' -and $r.Item.Action) { continue }   # a one-time action has no state to compare
         $want = [bool]$r.CheckBox.IsChecked
         $actual = if ($r.Kind -eq 'app') { $installed.ContainsKey($r.Item.App.Name) } else { Test-TweakApplied $r.Item }
         if ($actual -ne $want) {

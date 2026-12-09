@@ -25,6 +25,7 @@
     {
       "Id": "classic-context-menu",
       "Explorer": true,
+      "MinBuild": 22000,
       "Entries": [
         {"Path": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32", "Name": "", "Type": "String", "On": "", "Off": null, "OffRemoveKey": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"},
         {"Path": "HKCU:\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32", "Name": "", "Type": "String", "On": "", "Off": null, "OffRemoveKey": "HKCU:\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}"}
@@ -33,8 +34,66 @@
     {
       "Id": "compact-explorer",
       "Explorer": true,
+      "MinBuild": 22000,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "UseCompactMode", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "hide-home",
+      "Explorer": true,
+      "MinBuild": 22621,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}", "Name": "System.IsPinnedToNameSpaceTree", "Type": "DWord", "On": 0, "Off": null, "OffRemoveKey": "HKCU:\\Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}"}
+      ]
+    },
+    {
+      "Id": "hide-gallery",
+      "Explorer": true,
+      "MinBuild": 22631,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}", "Name": "System.IsPinnedToNameSpaceTree", "Type": "DWord", "On": 0, "Off": null, "OffRemoveKey": "HKCU:\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}"}
+      ]
+    },
+    {
+      "Id": "item-checkboxes",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "AutoCheckSelect", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "quick-access-recent",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer", "Name": "ShowRecent", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "quick-access-frequent",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer", "Name": "ShowFrequent", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "shortcut-suffix",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\NamingTemplates", "Name": "ShortcutNameTemplate", "Type": "String", "On": "%s.lnk", "Off": null}
+      ]
+    },
+    {
+      "Id": "full-path-title",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CabinetState", "Name": "FullPath", "Type": "DWord", "On": 1, "Off": 0}
+      ]
+    },
+    {
+      "Id": "copy-details",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\OperationStatusManager", "Name": "EnthusiastMode", "Type": "DWord", "On": 1, "Off": null}
       ]
     }
   ]

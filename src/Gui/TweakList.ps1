@@ -45,7 +45,7 @@ function New-TabPanel([string]$Category) {
 }
 
 function Add-Row($Panel, [string]$Category, [string]$Kind, $Item, [string]$Id, [string]$Title, [string]$Description,
-                 [string]$ToolTip, [bool]$Applied, [bool]$Enabled) {
+                 [string]$ToolTip, [bool]$Applied, [bool]$Enabled, [string]$Note) {
     <#
     .SYNOPSIS
     Adds one row (check box, title, description, failure reason) to a tab panel and registers it in $Rows.
@@ -56,7 +56,9 @@ function Add-Row($Panel, [string]$Category, [string]$Kind, $Item, [string]$Id, [
     .PARAMETER Applied
     Actual state: tweak applied / app installed.
     .PARAMETER Enabled
-    False for tweaks that need elevation in a non-elevated window and for system apps.
+    False for tweaks that need elevation in a non-elevated window, tweaks not for this Windows and system apps.
+    .PARAMETER Note
+    An extra line under the description (for example: not for this Windows version).
     #>
     $cb = New-Object Windows.Controls.CheckBox
     $cb.IsChecked = $Applied
@@ -69,6 +71,12 @@ function Add-Row($Panel, [string]$Category, [string]$Kind, $Item, [string]$Id, [
     $desc.Text = $Description; $desc.TextWrapping = 'Wrap'; $desc.Margin = '0,2,0,0'
     $desc.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'SubFgBrush')
     [void]$sp.Children.Add($titleBlock); [void]$sp.Children.Add($desc)
+    if ($Note) {
+        $noteBlock = New-Object Windows.Controls.TextBlock
+        $noteBlock.Text = $Note; $noteBlock.TextWrapping = 'Wrap'; $noteBlock.Margin = '0,2,0,0'; $noteBlock.FontStyle = 'Italic'
+        $noteBlock.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'SubFgBrush')
+        [void]$sp.Children.Add($noteBlock)
+    }
     $key = "${Kind}:$Id"
     if ($script:Issues.ContainsKey($key)) {
         $warn = New-Object Windows.Controls.TextBlock
@@ -103,11 +111,27 @@ function Build-List {
 
     foreach ($cat in ($tweaks | ForEach-Object Category | Select-Object -Unique)) {
         $panel = New-TabPanel $cat
+        if ($tweaks | Where-Object { $_.Category -eq $cat -and $_.Risky }) {
+            # A tab of risky tweaks starts with a warning
+            $hint = New-Object Windows.Controls.TextBlock
+            $hint.Text = '⚠ ' + (T 'ui.riskyHint')
+            $hint.TextWrapping = 'Wrap'; $hint.Margin = '8,0,8,8'; $hint.FontWeight = 'SemiBold'
+            $hint.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'FailFgBrush')
+            [void]$panel.Children.Add($hint)
+        }
         foreach ($t in ($tweaks | Where-Object Category -eq $cat)) {
             $needsAdmin = Test-NeedsAdmin $t
-            $title = (Get-TweakName $t) + $(if ($needsAdmin) { '   🛡 ' + (T 'ui.badgeAdmin') } else { '' }) + $(if ($t.Explorer) { '   ↻ ' + (T 'ui.badgeExplorer') } else { '' })
+            $title = (Get-TweakName $t) + $(if ($t.Action) { '   🧹 ' + (T 'ui.badgeAction') } else { '' }) + $(if ($t.Risky) { '   ⚠ ' + (T 'ui.badgeRisky') } else { '' }) + $(if ($needsAdmin) { '   🛡 ' + (T 'ui.badgeAdmin') } else { '' }) + $(if ($t.Explorer) { '   ↻ ' + (T 'ui.badgeExplorer') } else { '' })
             $tip = if ($t.Commands) { T 'ui.tipCommand' $t.Commands.Apply } else { (($t.Entries | ForEach-Object { '{0} = {1}' -f (Get-RegLabel $_.Path $_.Name), $_.On }) -join "`n") }
-            Add-Row $panel $cat 'tweak' $t $t.Id $title (Get-TweakDescription $t) $tip (Test-TweakApplied $t) ((-not $needsAdmin) -or $isAdmin)
+            # Not for this Windows: disabled, unless it is applied (left from an older Windows) — then it can be undone
+            $fits = Test-ItemSupported $t
+            $applied = Test-TweakApplied $t
+            $note = if (-not $fits) { T 'ui.notForThisWindows' (Get-SupportText $t) }
+                    elseif ($t.Action -and $t.Commands.Measure) {
+                        # A cleanup shows how much it would free now
+                        try { T 'ui.actionSize' (Format-Size ([long](Invoke-TweakScript $t.Commands.Measure))) } catch { '' }
+                    } else { '' }
+            Add-Row $panel $cat 'tweak' $t $t.Id $title (Get-TweakDescription $t) $tip $applied (((-not $needsAdmin) -or $isAdmin) -and ($fits -or $applied)) $note
         }
     }
 

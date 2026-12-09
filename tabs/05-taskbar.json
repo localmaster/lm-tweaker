@@ -5,6 +5,7 @@
     {
       "Id": "taskbar-left",
       "Explorer": true,
+      "MinBuild": 22000,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "TaskbarAl", "Type": "DWord", "On": 0, "Off": 1}
       ]
@@ -26,6 +27,7 @@
     {
       "Id": "widgets-off",
       "Explorer": true,
+      "MinBuild": 22000,
       "Entries": [
         {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh", "Name": "AllowNewsAndInterests", "Type": "DWord", "On": 0, "Off": null}
       ]
@@ -33,6 +35,7 @@
     {
       "Id": "end-task",
       "Explorer": true,
+      "MinBuild": 22631,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings", "Name": "TaskbarEndTask", "Type": "DWord", "On": 1, "Off": null}
       ]
@@ -42,6 +45,44 @@
       "Explorer": true,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "ShowSecondsInSystemClock", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "never-combine",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "TaskbarGlomLevel", "Type": "DWord", "On": 2, "Off": null}
+      ]
+    },
+    {
+      "Id": "last-active-click",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "LastActiveClick", "Type": "DWord", "On": 1, "Off": null}
+      ]
+    },
+    {
+      "Id": "taskbar-badges",
+      "Explorer": true,
+      "MinBuild": 22000,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "TaskbarBadges", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "news-interests-off",
+      "Explorer": true,
+      "MaxBuild": 21999,
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds", "Name": "EnableFeeds", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "cortana-button",
+      "Explorer": true,
+      "MaxBuild": 21999,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "ShowCortanaButton", "Type": "DWord", "On": 0, "Off": null}
       ]
     }
   ]

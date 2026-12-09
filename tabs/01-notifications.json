@@ -49,6 +49,7 @@
     {
       "Id": "start-recommendations",
       "Explorer": true,
+      "MinBuild": 22621,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "Start_IrisRecommendations", "Type": "DWord", "On": 0, "Off": null}
       ]
@@ -56,8 +57,41 @@
     {
       "Id": "account-notifications",
       "Explorer": true,
+      "MinBuild": 22621,
       "Entries": [
         {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "Start_AccountNotifications", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "toast-off",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications", "Name": "ToastEnabled", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "feedback-requests",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules", "Name": "NumberOfSIUFInPeriod", "Type": "DWord", "On": 0, "Off": null}
+      ]
+    },
+    {
+      "Id": "settings-home",
+      "MinBuild": 22631,
+      "Entries": [
+        {"Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer", "Name": "SettingsPageVisibility", "Type": "String", "On": "hide:home", "Off": null}
+      ]
+    },
+    {
+      "Id": "sync-provider-ads",
+      "Explorer": true,
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Name": "ShowSyncProviderNotifications", "Type": "DWord", "On": 0, "Off": 1}
+      ]
+    },
+    {
+      "Id": "game-bar-tips",
+      "Entries": [
+        {"Path": "HKCU:\\Software\\Microsoft\\GameBar", "Name": "ShowStartupPanel", "Type": "DWord", "On": 0, "Off": null}
       ]
     }
   ]

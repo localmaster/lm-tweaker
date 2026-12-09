@@ -1,6 +1,5 @@
 ﻿# Windows version detection. The result is kept in $script:WinInfo (set by the launcher at start).
-# Later the tweak files will use the release key (win10-22h2, win11-24h2, ...) or the build number
-# to show only the tweaks that fit the installed Windows.
+# Tweaks may carry MinBuild / MaxBuild (inclusive): a tweak outside the range is shown disabled and is not applied.
 
 # Known releases by build number. Windows 11 starts at build 22000; the registry ProductName still says "Windows 10".
 # A plain hashtable on purpose: an [ordered] one indexed with an [int] returns the item at that position, not by key.
@@ -69,4 +68,47 @@ function Get-WindowsInfo {
     (Get-WindowsInfo).Key     # win11-26h2
     #>
     ConvertTo-WindowsInfo (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue)
+}
+
+function Get-ReleaseName([int]$Build, [switch]$Max) {
+    <#
+    .SYNOPSIS
+    Name of the known release for a build bound, for example "11 24H2".
+    .DESCRIPTION
+    A lower bound names the first known release at or above the build, an upper bound (-Max) the last one at or below it.
+    A build with no known release on that side is named by its number.
+    #>
+    $keys = @($script:WindowsReleases.Keys | Sort-Object)
+    $hit = if ($Max) { $keys | Where-Object { $_ -le $Build } | Select-Object -Last 1 }
+           else      { $keys | Where-Object { $_ -ge $Build } | Select-Object -First 1 }
+    if ($null -eq $hit) { return [string]$Build }
+    '{0} {1}' -f $script:WindowsReleases[$hit].Major, $script:WindowsReleases[$hit].Version
+}
+
+function Test-ItemSupported($Item, $Info = $script:WinInfo) {
+    <#
+    .SYNOPSIS
+    True if the Windows build fits the item's MinBuild and MaxBuild (both optional and inclusive).
+    .PARAMETER Info
+    The Windows description (Get-WindowsInfo); the installed Windows by default.
+    #>
+    if ($null -eq $Info) { return $true }
+    if ($Item.MinBuild -and $Info.Build -lt [int]$Item.MinBuild) { return $false }
+    if ($Item.MaxBuild -and $Info.Build -gt [int]$Item.MaxBuild) { return $false }
+    $true
+}
+
+function Get-SupportText($Item) {
+    <#
+    .SYNOPSIS
+    The Windows versions an item is for, localized: "Windows 11 24H2 and later", "up to Windows 10 22H2", ...
+    .OUTPUTS
+    [string] empty when the item has no limits.
+    #>
+    $min = if ($Item.MinBuild) { Get-ReleaseName ([int]$Item.MinBuild) } else { $null }
+    $max = if ($Item.MaxBuild) { Get-ReleaseName ([int]$Item.MaxBuild) -Max } else { $null }
+    if ($min -and $max) { return (T 'ver.range' $min $max) }
+    if ($min) { return (T 'ver.min' $min) }
+    if ($max) { return (T 'ver.max' $max) }
+    ''
 }

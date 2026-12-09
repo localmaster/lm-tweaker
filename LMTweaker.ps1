@@ -16,6 +16,8 @@ Layout:
 
 User data: %LOCALAPPDATA%\LMTweaker (backup.json, settings.json, logs\).
 
+.PARAMETER AcceptRisk
+Allow -Apply of tweaks from the "Risky" tab (they lower security or stability; see the tab's descriptions).
 .PARAMETER Lang
 Interface language code (a file name in lang\), for example en or ru. Default: the saved choice, then the Windows language.
 .PARAMETER Theme
@@ -39,6 +41,7 @@ param(
     [switch]$List,
     [string[]]$Apply,
     [string[]]$Revert,
+    [switch]$AcceptRisk,
     [switch]$ListApps,
     [string[]]$RemoveApp,
     [string[]]$RestoreApp,

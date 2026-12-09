@@ -94,11 +94,22 @@ function Invoke-Cli {
         if (-not $byId.ContainsKey($id)) { throw (T 'err.noTweak' $id) }
         if ((Test-NeedsAdmin $byId[$id]) -and -not $isAdmin) { throw (T 'err.needsAdmin' $id) }
     }
+    # A tweak that is not for this Windows stops the run before any change; undoing it is allowed (after an upgrade).
+    # A risky tweak is applied only with -AcceptRisk.
+    foreach ($id in $Revert | Where-Object { $_ }) {
+        if ($byId[$id].Action) { throw ('{0}: {1}' -f $id, (T 'err.actionNoRevert')) }
+    }
+    foreach ($id in $Apply | Where-Object { $_ }) {
+        if ($byId[$id].Risky -and -not $AcceptRisk) { throw (T 'err.riskyNeedsAccept' $id) }
+        if (-not (Test-ItemSupported $byId[$id])) { throw ('{0}: {1}' -f $id, (T 'err.unsupported' $script:WinInfo.Text (Get-SupportText $byId[$id]))) }
+    }
     foreach ($id in $Apply) {
         if (-not $id) { continue }
         $params = if ($byId[$id].Input) { Read-TweakInput $byId[$id] } else { $null }
-        Invoke-Logged (T 'log.applying' $id (Get-TweakName $byId[$id])) { Invoke-TweakApply $byId[$id] $params }
-        Out-Log (T 'cli.applied' $id)
+        $freed = Invoke-Logged (T 'log.applying' $id (Get-TweakName $byId[$id])) { Invoke-TweakApply $byId[$id] $params }
+        if ($byId[$id].Action -and $null -ne $freed) { Out-Log (T 'cli.cleaned' $id (Format-Size $freed)) }
+        else { Out-Log (T 'cli.applied' $id) }
+        if ($byId[$id].Action -and $script:ActionNote) { Out-Log $script:ActionNote }
         $warn = Invoke-LiveRefresh $byId[$id]; if ($warn) { Out-Log (T 'log.liveWarning' $warn) }
     }
     foreach ($id in $Revert) {
@@ -111,6 +122,7 @@ function Invoke-Cli {
     if ($List) {
         T 'cli.windows' $script:WinInfo.Text $script:WinInfo.Key
         if (-not $script:WinInfo.Supported) { T 'log.windowsUntested' $script:WinInfo.Text }
+        T 'log.supportedCount' $script:WinInfo.Text @($tweaks | Where-Object { Test-ItemSupported $_ }).Count $tweaks.Count
         Get-TweakListText
     }
 }

@@ -13,6 +13,84 @@
         "Restore": "Disable-AutoLogon $State",
         "Revert": "Disable-AutoLogon"
       }
+    },
+    {
+      "Id": "clean-temp",
+      "Admin": true,
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-PathSize (Get-TempFolders) -MinAgeHours 24",
+        "Apply": "Clear-TempFiles"
+      }
+    },
+    {
+      "Id": "clean-update-cache",
+      "Admin": true,
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-PathSize (Get-UpdateCachePath)",
+        "Apply": "Clear-UpdateCache"
+      }
+    },
+    {
+      "Id": "clean-recycle-bin",
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-RecycleBinSize",
+        "Apply": "Clear-RecycleBinAll"
+      }
+    },
+    {
+      "Id": "clean-browser-cache",
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-BrowserCacheSize",
+        "Apply": "Clear-BrowserCache"
+      }
+    },
+    {
+      "Id": "clean-thumbnail-cache",
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-FileSize @(Get-ThumbnailCacheFiles | ForEach-Object FullName)",
+        "Apply": "Clear-ThumbnailCache"
+      }
+    },
+    {
+      "Id": "clean-delivery-optimization",
+      "Admin": true,
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-PathSize (Get-DeliveryOptimizationCachePath)",
+        "Apply": "Clear-DeliveryOptimizationCache"
+      }
+    },
+    {
+      "Id": "clean-error-reports",
+      "Admin": true,
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-FileSize (Get-ErrorReportPaths)",
+        "Apply": "Clear-ErrorReports"
+      }
+    },
+    {
+      "Id": "clean-driver-leftovers",
+      "Admin": true,
+      "Action": true,
+      "Commands": {
+        "Measure": "Get-FileSize (Get-DriverLeftoverPaths)",
+        "Apply": "Clear-DriverLeftovers"
+      }
+    },
+    {
+      "Id": "clean-component-store",
+      "Admin": true,
+      "Action": true,
+      "FreeSpace": true,
+      "Commands": {
+        "Apply": "Clear-ComponentStore"
+      }
     }
   ]
 }

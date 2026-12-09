@@ -1,5 +1,5 @@
 ﻿# Tweak engine: check, apply and undo a tweak.
-# A tweak is either a set of registry values (Entries: Path, Name, Type, On, Off, OffRemoveKey)
+# A tweak is either a set of registry values (Entries: Path, Name, Type, On, Off, OffRemoveKey, Mask)
 # or a set of PowerShell commands (Commands: Test, Save, Apply, Restore, Revert).
 # A command tweak with "Input" (for now only "logon") needs data from the user before Apply; the window or the
 # command line asks for it and passes it to Apply as $Params. Such data is never logged.
@@ -46,18 +46,51 @@ function Invoke-TweakScript([string]$Code, $State, $Params, [switch]$Log) {
     $result
 }
 
+function Test-EntryValue($Entry, $State, $Want) {
+    <#
+    .SYNOPSIS
+    True if a read registry value matches the wanted one: equal, or, with Mask, equal in the masked bits only.
+    .PARAMETER State
+    Get-RegState result.
+    .PARAMETER Want
+    The wanted value (On or Off of the entry).
+    #>
+    if (-not $State.Exists) { return $false }
+    if ($Entry.Mask) {
+        $m = [long]$Entry.Mask
+        try { return (([long]$State.Value -band $m) -eq ([long]$Want -band $m)) } catch { return $false }
+    }
+    [string]$State.Value -eq [string]$Want
+}
+
+function Get-EntryTarget($Entry, $Want) {
+    <#
+    .SYNOPSIS
+    The value to write for an entry: Want itself, or, with Mask, the current value with only the masked bits taken from Want.
+    .DESCRIPTION
+    A bit field such as StickyKeys\Flags keeps the user's other options: only the bits in Mask are changed.
+    #>
+    if (-not $Entry.Mask) { return $Want }
+    $s = Get-RegState $Entry.Path $Entry.Name
+    $cur = $null
+    if ($s.Exists) { try { $cur = [long]$s.Value } catch { } }
+    if ($null -eq $cur) { return $Want }
+    $m = [long]$Entry.Mask
+    [string](($cur -band (-bnot $m)) -bor ([long]$Want -band $m))
+}
+
 function Test-TweakApplied($Tweak) {
     <#
     .SYNOPSIS
-    True if the tweak is in effect: its Test command returns true, or every registry value equals On.
+    True if the tweak is in effect: its Test command returns true, or every registry value equals On
+    (in the Mask bits, if the entry has a Mask). A one-time action (Action) is never "applied".
     #>
+    if ($Tweak.Action) { return $false }
     if ($Tweak.Commands) {
         try { return [bool](Invoke-TweakScript $Tweak.Commands.Test) } catch { return $false }
     }
     foreach ($e in $Tweak.Entries) {
-        $s = Get-RegState $e.Path $e.Name
-        if (-not $s.Exists) { return $false }
-        if ([string]$s.Value -ne [string]$e.On) { return $false }
+        if (-not (Test-EntryValue $e (Get-RegState $e.Path $e.Name) $e.On)) { return $false }
     }
     $true
 }
@@ -72,7 +105,24 @@ function Invoke-TweakApply($Tweak, $Params) {
     Command tweaks: Save (once), Apply, then Test must report the tweak as applied.
     .PARAMETER Params
     What the user entered for a tweak with Input; required for such a tweak.
+    A tweak that is not for the installed Windows (MinBuild / MaxBuild) is refused before any change.
     #>
+    if (-not (Test-ItemSupported $Tweak)) { throw (T 'err.unsupported' $script:WinInfo.Text (Get-SupportText $Tweak)) }
+    if ($Tweak.Action) {
+        # One-time action (cleanup): nothing to save or undo. Returns the bytes freed, if the action can measure them:
+        # by its Measure command, or (FreeSpace: true) by the free space of the system disk.
+        # The action may leave a note for the user in $script:ActionNote (for example: a browser was running).
+        $script:ActionNote = $null
+        $measure = {
+            if ($Tweak.Commands.Measure) { [long](Invoke-TweakScript $Tweak.Commands.Measure) }
+            elseif ($Tweak.FreeSpace) { -[long](Get-SystemFreeSpace) }
+            else { $null }
+        }
+        $before = & $measure
+        [void](Invoke-TweakScript $Tweak.Commands.Apply -Log)
+        if ($null -eq $before) { return }
+        return [long][math]::Max(0, $before - (& $measure))
+    }
     $backup = Read-Backup
     if ($Tweak.Commands) {
         if ($Tweak.Commands.Save -and -not $backup.ContainsKey($Tweak.Id)) {
@@ -99,11 +149,10 @@ function Invoke-TweakApply($Tweak, $Params) {
     if ($added) { $backup[$Tweak.Id] = $saved; Save-Backup $backup }
     $blocked = @()
     foreach ($e in $Tweak.Entries) {
-        try { Set-RegValue $e.Path $e.Name $e.Type $e.On }
+        try { Set-RegValue $e.Path $e.Name $e.Type (Get-EntryTarget $e $e.On) }
         catch [System.UnauthorizedAccessException], [System.Security.SecurityException] { }
         # Windows can silently block individual values: read back
-        $s = Get-RegState $e.Path $e.Name
-        if (-not $s.Exists -or [string]$s.Value -ne [string]$e.On) { $blocked += "$($e.Path)\$($e.Name)" }
+        if (-not (Test-EntryValue $e (Get-RegState $e.Path $e.Name) $e.On)) { $blocked += "$($e.Path)\$($e.Name)" }
     }
     if ($blocked) { throw (T 'err.ucpd' ($blocked -join ', ')) }
 }
@@ -115,6 +164,7 @@ function Invoke-TweakRevert($Tweak) {
     .OUTPUTS
     [string] How it was undone (localized): from backup / Windows defaults.
     #>
+    if ($Tweak.Action) { throw (T 'err.actionNoRevert') }
     $backup = Read-Backup
     if ($Tweak.Commands) {
         $saved = if ($backup.ContainsKey($Tweak.Id)) { ($backup[$Tweak.Id] | Select-Object -First 1).State } else { $null }
@@ -158,5 +208,5 @@ function Reset-TweakEntry($Entry) {
     #>
     if ($Entry.OffRemoveKey) { Remove-RegKey $Entry.OffRemoveKey }
     elseif ($null -eq $Entry.Off) { Remove-RegValue $Entry.Path $Entry.Name }
-    else { Set-RegValue $Entry.Path $Entry.Name $Entry.Type $Entry.Off }
+    else { Set-RegValue $Entry.Path $Entry.Name $Entry.Type (Get-EntryTarget $Entry $Entry.Off) }
 }

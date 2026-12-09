@@ -75,3 +75,12 @@ function Restart-Explorer {
     Start-Sleep -Milliseconds 800
     if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }
 }
+
+function Set-ReservedStorage([string]$State) {
+    # Reserved storage. While Windows keeps it "in use" (0x800f0975) it cannot be changed: report it in plain words.
+    try { Set-WindowsReservedStorageState -State $State -ErrorAction Stop }
+    catch {
+        if ($_.Exception.Message -match '0x800f0975') { throw (T 'err.reservedInUse') }
+        throw
+    }
+}

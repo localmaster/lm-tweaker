@@ -4,7 +4,7 @@
 function Get-TweakListText {
     <#
     .SYNOPSIS
-    Table of all tweaks: applied, needs administrator, Id, tab, name.
+    Table of all tweaks: applied, needs administrator, fits this Windows, Id, tab, name, Windows versions.
     .OUTPUTS
     [string] formatted table.
     #>
@@ -12,9 +12,11 @@ function Get-TweakListText {
         [pscustomobject]@{
             Applied  = if (Test-TweakApplied $_) { T 'yes' } else { '' }
             Admin    = if (Test-NeedsAdmin $_) { T 'yes' } else { '' }
+            Fits     = if (Test-ItemSupported $_) { T 'yes' } else { T 'no' }
             Id       = $_.Id
             Category = Get-CategoryName $_.Category
             Name     = Get-TweakName $_
+            Windows  = Get-SupportText $_
         }
     } | Format-Table -AutoSize | Out-String -Width 220
 }

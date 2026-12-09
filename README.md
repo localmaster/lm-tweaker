@@ -2,18 +2,20 @@
 
 # LMTweaker
 
-Windows 11 tweaks with a graphical interface: a single PowerShell script (WPF), no installation and no third-party dependencies.
+Tweaks and disk cleanup for Windows 10 and 11 with a graphical interface: a single PowerShell script (WPF), no installation and no third-party dependencies.
 
 ![AI tab](docs/en-ai.png)
 
-- 57 tweaks on 8 tabs: notifications and ads, privacy, built-in AI, File Explorer, taskbar, system (including updates), performance, enhancements.
+- 121 tweaks on 9 tabs: notifications and ads, privacy, built-in AI, File Explorer, taskbar, system (including updates), performance, enhancements, risky.
+- One-time disk cleanup: temporary files, downloaded updates, the Recycle Bin, browser caches (Edge, Chrome, Yandex, Opera, Firefox and others), the component store and more; each item shows how much it frees.
 - Removal and restoration of built-in apps (Widgets, News, Copilot, Teams, Xbox and more).
-- Every change is backed up and can be undone; every change is verified after it is applied.
+- Checks the Windows version at startup: tweaks that do not fit it are shown but cannot be applied.
+- Every tweak is backed up and can be undone; every change is verified after it is applied. Risky tweaks sit on their own tab and ask for confirmation.
 - Light and dark theme, English and Russian interface.
 
 ## Requirements
 
-Windows 11 (most tweaks also work on Windows 10). Windows PowerShell 5.1, which ships with Windows. Administrator rights are needed only for PC-wide tweaks.
+Windows 10 (2004 and later) or Windows 11; tested on Windows 10 22H2 and Windows 11 23H2, 24H2, 25H2 and 26H2. Windows PowerShell 5.1, which ships with Windows. Administrator rights are needed only for PC-wide tweaks.
 
 ## Getting started
 
@@ -27,7 +29,7 @@ If you start `LMTweaker.ps1` with "Run with PowerShell", the program hides its o
 
 ## Using it
 
-A checked box means "the tweak is applied". Check or uncheck items and click **Apply**. Items that will change are highlighted. Search looks through all tabs: tabs show the number of matches, tabs without matches are hidden.
+A checked box means "the tweak is applied". A one-time cleanup is the exception: check it to run it on Apply, and the box clears itself afterwards. Check or uncheck items and click **Apply**. Items that will change are highlighted. Search looks through all tabs: tabs show the number of matches, tabs without matches are hidden.
 
 ![Light theme](docs/en-light.png)
 ![Dark theme](docs/en-dark.png)
@@ -40,6 +42,12 @@ The **AI** tab covers built-in Windows AI features: the Copilot button and polic
 
 The **Enhancements** tab holds conveniences that the usual Windows settings do not offer. **Sign in to Windows automatically**: the computer starts straight to the desktop, with no password and no clicks. When you turn it on, the program asks for the account (the current one is filled in: `COMPUTER\name` or `MicrosoftAccount\e-mail`) and the password, checks them and keeps the password in the protected LSA store, as the built-in `netplwiz` does, not as plain text in the registry. The password never goes to the log or `backup.json`. Unchecking the box turns automatic sign-in off and deletes the stored password. On the command line `-Apply auto-logon` asks for the account and password in the console; a wrong password stops the run before any change.
 
+The same tab has **one-time disk cleanup**: temporary files older than a day (the user TEMP and `C:\Windows\Temp`), downloaded update files (`SoftwareDistribution\Download`), the Recycle Bin, browser caches (Edge, Chrome, Yandex Browser, Opera and Opera GX, Brave, Vivaldi, Chromium, Atom, Firefox, Waterfox, LibreWolf, in every profile; history, passwords, bookmarks and sign-ins are not touched, a running browser is skipped), File Explorer's thumbnail and icon cache, the Delivery Optimization cache, error reports and memory dumps, driver installer leftovers (`C:\NVIDIA`, `C:\AMD`, `C:\Intel`) and the WinSxS component store (`DISM /StartComponentCleanup` without `/ResetBase`: updates can still be uninstalled). Each item shows how much it would free now. These are actions, not settings: on Apply they run once, the log says how much was freed, and the box clears itself; there is nothing to undo. Files in use and recent files are kept; links and junctions inside the folders are not followed, so nothing outside them is touched.
+
+The **Risky** tab holds what speeds things up or gets out of the way at the cost of security or stability: Microsoft Defender protection, automatic updates, virtualization-based security and memory integrity, the Hyper-V hypervisor, Spectre/Meltdown protection, UAC prompts, SmartScreen, search indexing, SysMain, reserved storage, power throttling, network throttling, processor priority, fullscreen optimizations, IPv4 over IPv6, closing programs at shutdown, and deleting the previous Windows version (`Windows.old`) and old restore points (the newest one stays). Each description says what is lost. Before applying them the window lists them and asks for confirmation; on the command line `-Apply` of a risky tweak needs `-AcceptRisk`. They are backed up and undone like any other tweak.
+
+Turning off **Microsoft Defender protection** covers real-time, behaviour, download and cloud protection. Windows ignores the Defender settings while Tamper Protection is on, so the program checks it first and says how to turn it off in Windows Security. Windows has no switch for security updates alone: turning off automatic updates stops all of them, and you install them by hand in Windows Update. Both are undone by unchecking the box.
+
 ![Enhancements](docs/en-improvements.png)
 
 **Language** is chosen from the list at the top right, **theme** next to it. The list contains every file in `lang\`. On the first start the language follows the Windows display language; English is used if there is no translation for it. After that the language you pick in the list is remembered. The theme "System" follows the Windows theme and switches a couple of seconds after it changes. Both choices are saved in `%LOCALAPPDATA%\LMTweaker\settings.json`.
@@ -48,7 +56,9 @@ The program used to be called WinTweaker. On the first start LMTweaker copies ba
 
 ## Windows version
 
-At start LMTweaker detects the installed Windows and shows it under the title, for example `Windows 11 Pro 26H2 (26300.9974)`. The same line goes to the log, to `-List` and to the troubleshooting report, together with the release key (`win10-22h2`, `win11-24h2`, `win11-26h2`, ...). Supported: Windows 10 2004 and later and Windows 11, client editions; on other versions the window and the log say that the version was not tested.
+At start LMTweaker detects the installed Windows and shows it under the title, for example `Windows 11 Pro 26H2 (26300.9974)`. The same line goes to the log, to `-List` and to the troubleshooting report, together with the release key (`win10-22h2`, `win11-24h2`, `win11-26h2`, ...). Supported: Windows 10 2004 and later and Windows 11, client editions; on other versions the window warns at start and the log says that the version was not tested.
+
+Some tweaks exist only in certain Windows versions (for example, Recall from Windows 11 24H2, News and interests only in Windows 10). Such a tweak is shown greyed out with the note "Not for this Windows version: needs ..." and cannot be applied; the window log and `-List` say how many tweaks are available for the installed Windows, and `-List` has the columns `Fits` and `Windows`. `-Apply` of a tweak that does not fit stops the run before any change. A tweak left applied from an older Windows can still be undone.
 
 ## Verification
 
@@ -107,6 +117,7 @@ Before a tweak is applied for the first time, the previous registry values are s
 .\LMTweaker.ps1 -List                              # state of all tweaks
 .\LMTweaker.ps1 -Apply file-extensions,hidden-files
 .\LMTweaker.ps1 -Revert classic-context-menu
+.\LMTweaker.ps1 -Apply sysmain-off -AcceptRisk       # a tweak from the Risky tab
 .\LMTweaker.ps1 -ListApps                          # built-in apps: installed / backup available
 .\LMTweaker.ps1 -RemoveApp Clipchamp.Clipchamp
 .\LMTweaker.ps1 -RestoreApp Clipchamp.Clipchamp
@@ -126,7 +137,10 @@ src\Cli.ps1                    command-line mode
 src\Gui\                       window: MainWindow.xaml, theme, tab list, button actions, icon
 tabs\NN-<id>.json              one file per tab; NN sets the tab order
 lang\<code>.json               one file per interface language
+tests\Test-AllTweaks.ps1       check of every tweak on a test VM (apply, verify, undo, verify)
 ```
+
+`tests\Test-AllTweaks.ps1` changes the settings of the PC it runs on: run it only on a test virtual machine that is rolled back afterwards, in an elevated PowerShell. For every tweak that fits the Windows it applies the tweak, reads the registry back, undoes it and checks that every value is as it was; a tweak that does not fit must be refused without changes. One line per tweak (PASS / FAIL / SKIP), the exit code is the number of failures.
 
 Every function has comment-based help in English: read the `<# .SYNOPSIS #>` block at the top of the function, or use `Get-Help` after dot-sourcing the file.
 
@@ -152,12 +166,15 @@ Every function has comment-based help in English: read the `<# .SYNOPSIS #>` blo
 
    A missing translation falls back to English, a missing English text to the `Id`.
 
-- A new tab is a new file `tabs\NN-<id>.json` with `"Id": "<id>"`, `"Type": "tweaks"` (or `"apps"`) and `"Items"`; its name goes into `Categories` of the language files.
+- A new tab is a new file `tabs\NN-<id>.json` with `"Id": "<id>"`, `"Type": "tweaks"` (or `"apps"`) and `"Items"`; its name goes into `Categories` of the language files. `"Risky": true` on a tab marks all its tweaks as risky (warning, confirmation, `-AcceptRisk`).
 - `On` — the value when the tweak is applied; `Off` — the Windows default, `null` — no value (deleted).
 - `Type`: `DWord`, `QWord` or `String`. `Name: ""` is the key's "(default)" value.
 - `OffRemoveKey` — a key deleted on undo (for example, for the classic context menu).
+- `Mask` — the value is a bit field: only these bits are checked and changed, the user's other bits stay (for example `StickyKeys\Flags`, `Mask: 4` — the 5×Shift shortcut).
 - `Explorer: true` — needs an Explorer restart.
 - `Admin: true` — needs administrator rights (detected automatically for `HKLM:`).
+- `MinBuild` / `MaxBuild` — the Windows builds the tweak is for, inclusive (for example `22000` — Windows 11 only, `MaxBuild: 21999` — Windows 10 only, `26100` — Windows 11 24H2 and later). Without them the tweak is for every version.
+- `Action: true` — a one-time action (cleanup): `Commands.Apply` runs on Apply, `Commands.Measure` (optional) returns a size in bytes, shown under the item; the difference before and after goes to the log. There is no applied state, `-Revert` is refused.
 - `Live` — apply immediately, without signing out, via `SystemParametersInfo`: `menu`, `animation`, `mouse`, `stickykeys`. After every apply the program also broadcasts `WM_SETTINGCHANGE` (theme, policies).
 
 A tweak that cannot be expressed as registry values (power plan, hibernation) uses PowerShell commands instead of `Entries`:

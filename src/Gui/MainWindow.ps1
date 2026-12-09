@@ -185,6 +185,13 @@ function Show-MainWindow {
     # Snapshots go into the documentation: no local paths in them
     if ($Snapshot) { Write-Log (T 'log.loadedShort' $tweaks.Count $apps.Count) }
     else { Write-Log (T 'log.loaded' $tweaks.Count $apps.Count $BackupFile $LogDir) }
-    if (-not $script:WinInfo.Supported) { Write-Log (T 'log.windowsUntested' $script:WinInfo.Text) }
+    Write-Log (T 'log.supportedCount' $script:WinInfo.Text @($tweaks | Where-Object { Test-ItemSupported $_ }).Count $tweaks.Count)
+    if (-not $script:WinInfo.Supported) {
+        Write-Log (T 'log.windowsUntested' $script:WinInfo.Text)
+        # Warn once the window is up (not in snapshots for the documentation)
+        if (-not $Snapshot) {
+            $window.Add_ContentRendered({ [void][Windows.MessageBox]::Show($window, (T 'log.windowsUntested' $script:WinInfo.Text), 'LMTweaker', 'OK', 'Warning') })
+        }
+    }
     [void]$window.ShowDialog()
 }
